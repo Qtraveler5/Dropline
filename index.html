@@ -3,36 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dropline App – Interaktives Handbuch &amp; Roadmap für Tim</title>
+  <title>DROPLINE // System-Architektur &amp; Roadmap für Tim</title>
   <style>
     :root {
-      --night: #0b192c;
-      --night-light: #132844;
-      --blue: #1e4e8c;
-      --sky: #3b82f6;
-      --ice: #eff6ff;
-      --ice-border: #dbeafe;
-      --surface: #ffffff;
-      --bg: #f4f7fb;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #cbd5e1;
+      --bg-void: #050811;
+      --bg-surface: rgba(13, 20, 38, 0.72);
+      --bg-surface-solid: #0d1426;
+      --bg-elevated: rgba(20, 31, 58, 0.78);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-glow: rgba(56, 189, 248, 0.35);
 
-      --green: #16a34a;
-      --green-bg: #dcfce7;
-      --green-text: #15803d;
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-ice: #e0f2fe;
 
-      --yellow: #d97706;
-      --yellow-bg: #fef3c7;
-      --yellow-text: #b45309;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
 
-      --red: #dc2626;
-      --red-bg: #fee2e2;
-      --red-text: #b91c1c;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --green-border: rgba(16, 185, 129, 0.32);
 
-      --radius: 14px;
-      --shadow: 0 4px 18px rgba(11, 25, 44, 0.06);
-      --shadow-lg: 0 10px 28px rgba(11, 25, 44, 0.10);
+      --yellow: #f59e0b;
+      --yellow-bg: rgba(245, 158, 11, 0.12);
+      --yellow-border: rgba(245, 158, 11, 0.32);
+
+      --red: #f43f5e;
+      --red-bg: rgba(244, 63, 94, 0.12);
+      --red-border: rgba(244, 63, 94, 0.32);
+
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
     }
 
     * {
@@ -42,26 +46,44 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      font-family: var(--font-sans);
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.14), transparent),
+        radial-gradient(ellipse 60% 40% at 85% 20%, rgba(129, 140, 248, 0.08), transparent),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      color: var(--text-primary);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
 
-    /* Header */
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.09);
+      padding: 0.12rem 0.42rem;
+      border-radius: 5px;
+      border: 1px solid rgba(56, 189, 248, 0.18);
+    }
+
+    /* Glassmorphic Header */
     header {
-      background: linear-gradient(135deg, var(--night) 0%, var(--blue) 100%);
-      color: #ffffff;
-      padding: 2rem 1.5rem 1.75rem;
+      background: rgba(5, 8, 17, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.5rem 1.5rem 1.15rem;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 4px 20px rgba(11, 25, 44, 0.2);
     }
 
     .header-inner {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
     }
 
@@ -70,117 +92,148 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 1.25rem;
       margin-bottom: 1.25rem;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 1rem;
     }
 
-    .brand-badge {
-      width: 46px;
-      height: 46px;
+    .brand-mark {
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.15);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
+      position: relative;
+    }
+
+    .brand-mark svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--accent-cyan);
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
     }
 
     .brand h1 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sys-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
     }
 
     .brand p {
-      font-size: 0.9rem;
-      color: #cbd5e1;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.1rem;
     }
 
     .header-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
+      gap: 0.75rem;
       align-items: center;
     }
 
     .progress-pill {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 0.45rem 0.9rem;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-subtle);
+      padding: 0.45rem 0.95rem;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.65rem;
     }
 
     .progress-bar-wrap {
-      width: 72px;
-      height: 7px;
-      background: rgba(255, 255, 255, 0.2);
+      width: 84px;
+      height: 5px;
+      background: rgba(148, 163, 184, 0.16);
       border-radius: 999px;
       overflow: hidden;
     }
 
     .progress-bar-fill {
       height: 100%;
-      background: #4ade80;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--green));
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
       width: 0%;
-      transition: width 0.3s ease;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .search-box {
       position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 0.85rem;
+      width: 15px;
+      height: 15px;
+      stroke: var(--text-muted);
+      pointer-events: none;
     }
 
     .search-box input {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      color: #ffffff;
-      padding: 0.48rem 0.9rem 0.48rem 2.1rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.48rem 1rem 0.48rem 2.3rem;
       border-radius: 999px;
-      font-size: 0.88rem;
-      width: 230px;
+      font-size: 0.84rem;
+      width: 240px;
       outline: none;
-      transition: all 0.2s;
+      transition: all 0.22s ease;
     }
 
     .search-box input::placeholder {
-      color: #cbd5e1;
+      color: var(--text-muted);
     }
 
     .search-box input:focus {
-      background: rgba(255, 255, 255, 0.22);
-      border-color: #93c5fd;
-      width: 270px;
-    }
-
-    .search-box span {
-      position: absolute;
-      left: 0.75rem;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.85rem;
-      opacity: 0.8;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+      width: 280px;
     }
 
     /* Navigation Tabs */
     .nav-tabs {
       display: flex;
-      gap: 0.45rem;
+      gap: 0.4rem;
       overflow-x: auto;
-      padding-bottom: 0.25rem;
+      padding-bottom: 0.2rem;
       scrollbar-width: none;
     }
 
@@ -189,151 +242,188 @@
     }
 
     .tab-btn {
-      background: rgba(255, 255, 255, 0.09);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 0.52rem 0.95rem;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      padding: 0.48rem 0.9rem;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.18s ease;
+      transition: all 0.2s ease;
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
 
     .tab-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
+      color: var(--text-primary);
+      background: rgba(148, 163, 184, 0.08);
+      border-color: var(--border-subtle);
     }
 
     .tab-btn.active {
-      background: #ffffff;
-      color: var(--night);
-      border-color: #ffffff;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      background: rgba(56, 189, 248, 0.12);
+      color: #ffffff;
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.12);
     }
 
     .tab-badge {
-      font-size: 0.72rem;
-      padding: 0.1rem 0.42rem;
-      border-radius: 999px;
-      background: rgba(11, 25, 44, 0.12);
-      color: inherit;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.08rem 0.42rem;
+      border-radius: 5px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-secondary);
+    }
+
+    .tab-btn.active .tab-badge {
+      background: rgba(56, 189, 248, 0.22);
+      color: var(--accent-cyan);
     }
 
     /* Main Container */
     main {
-      max-width: 1180px;
-      margin: 1.75rem auto 4rem;
+      max-width: 1220px;
+      margin: 2rem auto 5rem;
       padding: 0 1.5rem;
     }
 
     .section-panel {
       display: none;
-      animation: fadeIn 0.22s ease;
+      animation: panelReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .section-panel.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* Hero Banner inside Section */
     .phase-hero {
-      background: var(--surface);
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.88) 0%, rgba(13, 20, 38, 0.65) 100%);
+      backdrop-filter: blur(16px);
       border-radius: var(--radius);
-      padding: 1.6rem 1.8rem;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--ice-border);
-      margin-bottom: 1.5rem;
+      padding: 1.85rem 2rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      margin-bottom: 1.75rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 1.25rem;
+      gap: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phase-hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.5), transparent);
     }
 
     .phase-meta {
       display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--blue);
-      background: var(--ice);
-      padding: 0.25rem 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 0.25rem 0.68rem;
       border-radius: 6px;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.65rem;
     }
 
     .phase-hero h2 {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--night);
-      margin-bottom: 0.35rem;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 0.45rem;
     }
 
     .phase-hero p {
-      color: var(--text-muted);
-      max-width: 720px;
-      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-width: 740px;
+      font-size: 0.96rem;
+    }
+
+    .phase-hero strong {
+      color: #ffffff;
     }
 
     .phase-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.85rem;
+      gap: 0.5rem;
+      margin-top: 1rem;
     }
 
     .tag {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: #334155;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
     }
 
     /* Grid Layouts */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.35rem;
+      margin-bottom: 1.75rem;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.15rem;
-      margin-bottom: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
     }
 
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    /* Cards */
+    /* Glass Cards */
     .card {
-      background: var(--surface);
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
       border-radius: var(--radius);
-      padding: 1.35rem 1.45rem;
-      box-shadow: var(--shadow);
-      border: 1px solid #e2e8f0;
+      padding: 1.5rem 1.6rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.85rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.26);
+    }
+
+    .card-clickable {
+      cursor: pointer;
+    }
+
+    .card-clickable:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-glow);
+      box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.6), 0 0 24px rgba(56, 189, 248, 0.08);
     }
 
     .card-header {
@@ -344,117 +434,167 @@
     }
 
     .card-step {
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--sky);
+      letter-spacing: 0.09em;
+      color: var(--accent-cyan);
     }
 
     .card h3 {
-      font-size: 1.14rem;
-      font-weight: 700;
-      color: var(--night);
-      line-height: 1.3;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      margin-top: 0.15rem;
     }
 
     .card p, .card li {
-      font-size: 0.93rem;
-      color: #334155;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+    }
+
+    .card strong {
+      color: var(--text-primary);
+      font-weight: 600;
     }
 
     .card ul, .card ol {
-      padding-left: 1.25rem;
+      padding-left: 1.2rem;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.48rem;
     }
 
-    /* Copyable Prompt / Code Block */
+    .card li::marker {
+      color: var(--accent-cyan);
+    }
+
+    /* Copyable Terminal / Prompt Block */
     .copy-box {
-      background: #0f172a;
-      color: #f8fafc;
-      border-radius: 11px;
-      padding: 0.95rem 1.05rem;
+      background: #03060d;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
       position: relative;
-      border: 1px solid #1e293b;
-      margin-top: 0.25rem;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.6);
+      margin-top: 0.2rem;
     }
 
     .copy-box-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
       gap: 0.5rem;
     }
 
     .copy-label {
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #93c5fd;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .copy-label::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 8px var(--accent-cyan);
     }
 
     .copy-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 0.3rem 0.72rem;
-      border-radius: 7px;
-      font-size: 0.78rem;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-ice);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 0.28rem 0.75rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      transition: all 0.15s ease;
+      gap: 0.4rem;
+      transition: all 0.18s ease;
     }
 
     .copy-btn:hover {
-      background: var(--sky);
-      border-color: var(--sky);
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
     }
 
     .copy-btn.copied {
-      background: var(--green);
+      background: rgba(16, 185, 129, 0.2);
       border-color: var(--green);
+      color: #6ee7b7;
     }
 
     .copy-content {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.84rem;
-      line-height: 1.5;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.6;
       white-space: pre-wrap;
       color: #e2e8f0;
       word-break: break-word;
     }
 
-    /* Ampel Badges */
+    /* Status / Ampel Badges */
     .ampel {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.2rem 0.6rem;
+      gap: 0.4rem;
+      padding: 0.2rem 0.65rem;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
-    .ampel-green { background: var(--green-bg); color: var(--green-text); }
-    .ampel-yellow { background: var(--yellow-bg); color: var(--yellow-text); }
-    .ampel-red { background: var(--red-bg); color: var(--red-text); }
+    .ampel-green {
+      background: var(--green-bg);
+      color: #6ee7b7;
+      border: 1px solid var(--green-border);
+    }
+    .ampel-yellow {
+      background: var(--yellow-bg);
+      color: #fcd34d;
+      border: 1px solid var(--yellow-border);
+    }
+    .ampel-red {
+      background: var(--red-bg);
+      color: #fda4af;
+      border: 1px solid var(--red-border);
+    }
+    .ampel-cyan {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
 
     .dot {
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       display: inline-block;
     }
-    .dot-green { background: var(--green); }
-    .dot-yellow { background: var(--yellow); }
-    .dot-red { background: var(--red); }
+    .dot-green { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot-yellow { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
+    .dot-red { background: var(--red); box-shadow: 0 0 8px var(--red); }
 
     /* Interactive Checklists */
     .checklist {
@@ -462,220 +602,365 @@
       padding-left: 0 !important;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
 
     .check-item {
       display: flex;
       align-items: flex-start;
-      gap: 0.65rem;
-      padding: 0.6rem 0.75rem;
-      border-radius: 9px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      gap: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border-subtle);
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.18s ease;
       user-select: none;
     }
 
     .check-item:hover {
-      background: var(--ice);
-      border-color: #bfdbfe;
+      background: rgba(56, 189, 248, 0.07);
+      border-color: rgba(56, 189, 248, 0.3);
     }
 
     .check-item.checked {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    .check-item span {
+      font-size: 0.89rem;
+      color: var(--text-primary);
+      transition: color 0.18s;
     }
 
     .check-item.checked span {
       text-decoration: line-through;
-      color: #64748b;
+      color: var(--text-muted);
     }
 
     .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
       width: 18px;
       height: 18px;
       margin-top: 2px;
-      accent-color: var(--green);
+      border-radius: 5px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(5, 8, 17, 0.8);
       cursor: pointer;
       flex-shrink: 0;
+      display: grid;
+      place-content: center;
+      transition: all 0.15s ease;
     }
 
-    /* Tip / Warning Box */
+    .check-item input[type="checkbox"]:checked {
+      background: var(--green);
+      border-color: var(--green);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+    }
+
+    .check-item input[type="checkbox"]:checked::before {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid #050811;
+      border-bottom: 2px solid #050811;
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+
+    /* Callouts */
     .callout {
-      background: var(--ice);
-      border-left: 4px solid var(--sky);
-      padding: 0.85rem 1rem;
-      border-radius: 0 9px 9px 0;
-      font-size: 0.9rem;
-      color: var(--night);
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-left: 3px solid var(--accent-cyan);
+      padding: 0.9rem 1.05rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
     }
 
     .callout.warn {
-      background: #fef3c7;
+      background: rgba(245, 158, 11, 0.07);
+      border-color: rgba(245, 158, 11, 0.22);
       border-left-color: var(--yellow);
-      color: #78350f;
+      color: #fde68a;
     }
 
     .callout.danger {
-      background: #fee2e2;
+      background: rgba(244, 63, 94, 0.08);
+      border-color: rgba(244, 63, 94, 0.24);
       border-left-color: var(--red);
-      color: #7f1d1d;
+      color: #fecdd3;
     }
 
     /* Tables */
     .table-wrap {
       overflow-x: auto;
-      border-radius: 10px;
-      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(5, 8, 17, 0.55);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
-      background: #fff;
+      font-size: 0.86rem;
     }
 
     th, td {
-      padding: 0.65rem 0.85rem;
+      padding: 0.68rem 0.9rem;
       text-align: left;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     th {
-      background: #f1f5f9;
-      font-weight: 700;
-      color: var(--night);
+      background: rgba(15, 23, 42, 0.9);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+    }
+
+    td {
+      color: var(--text-secondary);
     }
 
     tr:last-child td {
       border-bottom: none;
     }
 
+    /* Priority Columns in Phase 1 */
+    .tier-box {
+      padding: 0.9rem;
+      border-radius: var(--radius-sm);
+      background: rgba(5, 8, 17, 0.55);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .tier-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
     /* Color Swatches */
     .swatch-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
       gap: 0.65rem;
     }
 
     .swatch {
-      border-radius: 10px;
-      padding: 0.7rem;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
       color: #fff;
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 600;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 74px;
+      min-height: 76px;
       cursor: pointer;
-      border: 1px solid rgba(0,0,0,0.08);
-      transition: transform 0.15s;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .swatch:hover {
       transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
     .swatch.light {
-      color: var(--night);
+      color: #0b192c;
     }
 
     .swatch small {
-      font-family: monospace;
-      font-weight: 500;
-      opacity: 0.88;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      opacity: 0.85;
     }
 
-    /* Interactive Demo Mockup */
-    .phone-mock {
-      background: var(--night);
-      color: #fff;
-      border-radius: 24px;
-      padding: 1.15rem;
-      border: 4px solid #334155;
-      max-width: 360px;
-      margin: 0 auto;
-      box-shadow: var(--shadow-lg);
+    /* Futuristic Device Simulation in Phase 5 */
+    .device-frame {
+      background: linear-gradient(180deg, #090e1c 0%, #050811 100%);
+      border-radius: 26px;
+      padding: 1.25rem;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      max-width: 380px;
+      margin: 0.25rem auto;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75), 0 0 30px rgba(56, 189, 248, 0.08);
     }
 
-    .phone-bar {
+    .device-status-bar {
       display: flex;
       justify-content: space-between;
-      font-size: 0.75rem;
-      color: #94a3b8;
-      margin-bottom: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .phone-card {
-      background: #1e293b;
+    .device-card {
+      background: rgba(15, 23, 42, 0.85);
       border-radius: 12px;
-      padding: 0.85rem;
-      margin-bottom: 0.65rem;
-      border: 1px solid #334155;
+      padding: 0.9rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .device-textarea {
+      width: 100%;
+      background: #03060d;
+      color: var(--text-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 8px;
+      padding: 0.55rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      resize: vertical;
+      outline: none;
+    }
+
+    .device-textarea:focus {
+      border-color: var(--accent-cyan);
     }
 
     .btn-row {
       display: flex;
       gap: 0.5rem;
-      margin-top: 0.75rem;
+      margin-top: 0.8rem;
     }
 
     .sim-btn {
       flex: 1;
-      padding: 0.55rem;
-      border: none;
+      padding: 0.55rem 0.75rem;
       border-radius: 8px;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
       cursor: pointer;
-      font-size: 0.88rem;
+      transition: all 0.18s ease;
     }
 
-    .sim-yes { background: var(--green); color: #fff; }
-    .sim-no { background: var(--red); color: #fff; }
-    .sim-reset { background: #334155; color: #e2e8f0; }
+    .sim-yes {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid var(--green-border);
+    }
+    .sim-yes:hover {
+      background: rgba(16, 185, 129, 0.28);
+    }
 
-    /* Interactive Time Test Calculator */
+    .sim-no {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fda4af;
+      border: 1px solid var(--red-border);
+    }
+    .sim-no:hover {
+      background: rgba(244, 63, 94, 0.26);
+    }
+
+    .sim-reset {
+      flex: 0 0 auto;
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+    .sim-reset:hover {
+      color: #fff;
+      border-color: rgba(148, 163, 184, 0.4);
+    }
+
+    /* Interactive Time Test Inputs */
     .calc-input {
       width: 100%;
+      background: #03060d;
+      color: var(--text-primary);
       padding: 0.42rem 0.6rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      font-size: 0.86rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .calc-input:focus {
+      border-color: var(--accent-cyan);
     }
 
     /* Section Title Bar */
     .section-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--night);
-      margin: 1.75rem 0 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-cyan);
+      margin: 2rem 0 1rem;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.75rem;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border-subtle), transparent);
+    }
+
+    /* Secondary Action Button */
+    .btn-secondary {
+      background: rgba(56, 189, 248, 0.09);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
     }
 
     /* Toast Notification */
     #toast {
       position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      background: var(--night);
-      color: #fff;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      background: rgba(13, 20, 38, 0.95);
+      backdrop-filter: blur(12px);
+      color: var(--accent-ice);
       padding: 0.75rem 1.2rem;
       border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-lg);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7), 0 0 20px rgba(56, 189, 248, 0.2);
       opacity: 0;
       pointer-events: none;
       transform: translateY(10px);
       transition: all 0.22s ease;
       z-index: 999;
-      border: 1px solid rgba(255,255,255,0.15);
+      border: 1px solid var(--border-glow);
     }
 
     #toast.show {
@@ -683,31 +968,15 @@
       transform: translateY(0);
     }
 
-    /* Search Result Highlight */
     .search-hidden {
       display: none !important;
     }
 
-    .btn-secondary {
-      background: var(--ice);
-      color: var(--blue);
-      border: 1px solid #bfdbfe;
-      padding: 0.45rem 0.85rem;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .btn-secondary:hover {
-      background: #dbeafe;
-    }
-
     @media (max-width: 680px) {
-      .search-box input { width: 170px; }
-      .search-box input:focus { width: 200px; }
-      .phase-hero h2 { font-size: 1.35rem; }
+      .search-box input { width: 175px; }
+      .search-box input:focus { width: 210px; }
+      .phase-hero h2 { font-size: 1.38rem; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -717,37 +986,49 @@
   <div class="header-inner">
     <div class="header-top">
       <div class="brand">
-        <div class="brand-badge">DL</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+            <line x1="12" y1="22" x2="12" y2="15.5"></line>
+            <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+          </svg>
+        </div>
         <div>
-          <h1>Dropline App – Handbuch für Tim</h1>
-          <p>Alle 6 Phasen, Claude-Prompts, Vorlagen &amp; Checklisten interaktiv &amp; kopierbar</p>
+          <div class="brand-title-row">
+            <h1>Dropline</h1>
+            <span class="sys-tag">Roadmap &amp; Command Deck</span>
+          </div>
+          <p>Systemarchitektur, Claude-Prompts, Vorlagen &amp; Checklisten für Tim</p>
         </div>
       </div>
 
       <div class="header-actions">
         <div class="progress-pill" title="Gesamtfortschritt aller Fertig-Checks">
-          <span id="progress-text">0 / 36 erledigt</span>
+          <span id="progress-text">00 / 36</span>
           <div class="progress-bar-wrap">
             <div class="progress-bar-fill" id="progress-bar"></div>
           </div>
         </div>
 
         <div class="search-box">
-          <span>🔍</span>
-          <input type="text" id="global-search" placeholder="Prompts, Befehle, Tipps suchen…" />
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="global-search" placeholder="Prompts, Befehle, Regeln filtern…" />
         </div>
       </div>
     </div>
 
     <nav class="nav-tabs" id="nav-tabs">
-      <button class="tab-btn active" data-target="overview">🗺️ Gesamt-Roadmap</button>
-      <button class="tab-btn" data-target="prompts">📋 Alle Prompts &amp; Vorlagen <span class="tab-badge">14</span></button>
-      <button class="tab-btn" data-target="phase1">Phase 1 · Vision <span class="tab-badge">W1</span></button>
-      <button class="tab-btn" data-target="phase2">Phase 2 · Setup <span class="tab-badge">W2</span></button>
-      <button class="tab-btn" data-target="phase3">Phase 3 · Kern &amp; KI <span class="tab-badge">W3–4</span></button>
-      <button class="tab-btn" data-target="phase4">Phase 4 · App-UI <span class="tab-badge">W5–6</span></button>
-      <button class="tab-btn" data-target="phase5">Phase 5 · Freigabe <span class="tab-badge">W7</span></button>
-      <button class="tab-btn" data-target="phase6">Phase 6 · Start <span class="tab-badge">ab W8</span></button>
+      <button class="tab-btn active" data-target="overview">00 // Gesamt-Roadmap</button>
+      <button class="tab-btn" data-target="prompts">Prompts &amp; Dateien <span class="tab-badge">14</span></button>
+      <button class="tab-btn" data-target="phase1">01 · Vision <span class="tab-badge">W1</span></button>
+      <button class="tab-btn" data-target="phase2">02 · Setup <span class="tab-badge">W2</span></button>
+      <button class="tab-btn" data-target="phase3">03 · Kern &amp; KI <span class="tab-badge">W3–4</span></button>
+      <button class="tab-btn" data-target="phase4">04 · App-UI <span class="tab-badge">W5–6</span></button>
+      <button class="tab-btn" data-target="phase5">05 · Freigabe <span class="tab-badge">W7</span></button>
+      <button class="tab-btn" data-target="phase6">06 · Betrieb <span class="tab-badge">ab W8</span></button>
     </nav>
   </div>
 </header>
@@ -758,129 +1039,130 @@
   <section id="overview" class="section-panel active">
     <div class="phase-hero">
       <div>
-        <span class="phase-meta">Gesamtübersicht · 6 Phasen · ca. 8 Wochen</span>
+        <span class="phase-meta">Systemübersicht · 6 Phasen · ca. 8 Wochen</span>
         <h2>Von der Idee zur eigenen Bike-Scout-App für Tim</h2>
-        <p>Schritt für Schritt mit MacBook und Claude: eine App, die gute Bike-Angebote schneller meldet als Portal-Mails, mit klarer Ampel bewertet und <strong>niemals ohne Tims ausdrückliches Ja</strong> handelt.</p>
+        <p>Schritt für Schritt mit MacBook und Claude: eine Anwendung, die relevante Bike-Angebote innerhalb von Minuten meldet, per Ampelsystem bewertet und <strong>niemals ohne Tims ausdrückliches Ja</strong> handelt.</p>
         <div class="phase-tags">
-          <span class="tag">⚡ Schnell: Treffer in Minuten</span>
-          <span class="tag">🚦 Klar: Ampel Grün / Gelb / Rot</span>
-          <span class="tag">🔒 Sicher: Nichts ohne Ja</span>
-          <span class="tag">🔄 Flexibel: Beliebige Themenprofile</span>
+          <span class="tag">01 // Schnell: Treffer in Minuten</span>
+          <span class="tag">02 // Klar: Ampel Grün / Gelb / Rot</span>
+          <span class="tag">03 // Sicher: Harte Ja-Schranke</span>
+          <span class="tag">04 // Modular: Beliebige Themenprofile</span>
         </div>
       </div>
       <div>
-        <button class="btn-secondary" onclick="resetAllChecks()">↺ Checklisten zurücksetzen</button>
+        <button class="btn-secondary" onclick="resetAllChecks()">Checklisten zurücksetzen</button>
       </div>
     </div>
 
-    <h3 class="section-title">🧭 Der Weg in sechs Phasen (Klick auf eine Phase für alle Details)</h3>
+    <div class="section-title">Phasen-Architektur (Auswahl öffnet Detailansicht)</div>
     <div class="grid-3">
-      <div class="card searchable" style="cursor:pointer" onclick="switchTab('phase1')">
+      <div class="card card-clickable searchable" onclick="switchTab('phase1')">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 1 · Woche 1</div>
+            <div class="card-step">Phase 01 · Woche 1</div>
             <h3>Vision &amp; Umfang klären</h3>
           </div>
-          <span class="ampel ampel-green">Start</span>
+          <span class="ampel ampel-cyan">Fundament</span>
         </div>
-        <p>Ziel in einem Satz, MVP (Muss/Kann/Später), Quellen-Check, Zeittest-Messlatte und Papier-Skizzen.</p>
-        <p><strong>Ergebnis:</strong> Ein Projektbrief auf einer Seite.</p>
+        <p>Ziel in einem Satz, MVP-Priorisierung (Muss / Kann / Später), Quellen-Prüfung, Zeittest-Messlatte und Papier-Skizzen.</p>
+        <p><strong>Deliverable:</strong> Ein Projektbrief auf einer Seite.</p>
       </div>
 
-      <div class="card searchable" style="cursor:pointer" onclick="switchTab('phase2')">
+      <div class="card card-clickable searchable" onclick="switchTab('phase2')">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 2 · Woche 2</div>
+            <div class="card-step">Phase 02 · Woche 2</div>
             <h3>Setup auf dem MacBook</h3>
           </div>
-          <span class="ampel ampel-green">Werkbank</span>
+          <span class="ampel ampel-cyan">Werkbank</span>
         </div>
-        <p>Claude Desktop (Tab „Code“), Git &amp; GitHub, Projektanweisung <code>CLAUDE.md</code>, Konten &amp; <code>.env</code>.</p>
-        <p><strong>Ergebnis:</strong> Leeres Projekt läuft lokal („Hallo Dropline“).</p>
+        <p>Claude Desktop (Tab „Code“), Git &amp; GitHub-Repository, Projektanweisung <code>CLAUDE.md</code>, Konten &amp; <code>.env</code>-Struktur.</p>
+        <p><strong>Deliverable:</strong> Lokales Projekt läuft („Hallo Dropline“).</p>
       </div>
 
-      <div class="card searchable" style="cursor:pointer" onclick="switchTab('phase3')">
+      <div class="card card-clickable searchable" onclick="switchTab('phase3')">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 3 · Woche 3–4</div>
+            <div class="card-step">Phase 03 · Woche 3–4</div>
             <h3>Der Kern: Suche &amp; KI-Filter</h3>
           </div>
-          <span class="ampel ampel-yellow">Herzstück</span>
+          <span class="ampel ampel-yellow">Engine</span>
         </div>
-        <p>4 Datenbank-Tabellen, erste Quelle anbinden, KI-Ampel-Filter, Zeitplaner, Vorfilter-Trichter &amp; Telegram.</p>
-        <p><strong>Ergebnis:</strong> Treffer landen mit Ampel per Telegram auf dem Handy.</p>
+        <p>4 Datenbank-Tabellen, erste Quelle anbinden, KI-Ampel-Filter, Zeitplaner, Vorfilter-Trichter &amp; Telegram-Benachrichtigung.</p>
+        <p><strong>Deliverable:</strong> Treffer landen mit Ampel per Telegram auf dem Handy.</p>
       </div>
 
-      <div class="card searchable" style="cursor:pointer" onclick="switchTab('phase4')">
+      <div class="card card-clickable searchable" onclick="switchTab('phase4')">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 4 · Woche 5–6</div>
+            <div class="card-step">Phase 04 · Woche 5–6</div>
             <h3>Die App-Oberfläche</h3>
           </div>
-          <span class="ampel ampel-yellow">Mobile Web-App</span>
+          <span class="ampel ampel-yellow">Interface</span>
         </div>
-        <p>Blau/Ampel-Design, 4 Screens (Treffer, Details, Profile, Einstellungen), strenger Login &amp; iOS/Android-Push.</p>
-        <p><strong>Ergebnis:</strong> Echte Web-App auf dem Home-Bildschirm.</p>
+        <p>Blau/Ampel-Designsystem, 4 Screens (Treffer, Details, Profile, Einstellungen), strenger Login &amp; iOS/Android-Push.</p>
+        <p><strong>Deliverable:</strong> Mobile Web-App auf dem Home-Bildschirm.</p>
       </div>
 
-      <div class="card searchable" style="cursor:pointer" onclick="switchTab('phase5')">
+      <div class="card card-clickable searchable" onclick="switchTab('phase5')">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 5 · Woche 7</div>
+            <div class="card-step">Phase 05 · Woche 7</div>
             <h3>Freigabe &amp; Aktionen</h3>
           </div>
-          <span class="ampel ampel-red">Sicherheit</span>
+          <span class="ampel ampel-red">Safeguard</span>
         </div>
         <p>Nachrichten-Entwurf, Freigabe-Schranke (Ja/Nein), E-Mail-Versand nach Ja, Terminvorschläge, Verlauf &amp; Notaus.</p>
-        <p><strong>Ergebnis:</strong> Ohne gespeichertes Ja wird niemals etwas gesendet.</p>
+        <p><strong>Deliverable:</strong> Ohne gespeichertes Ja wird niemals etwas gesendet.</p>
       </div>
 
-      <div class="card searchable" style="cursor:pointer" onclick="switchTab('phase6')">
+      <div class="card card-clickable searchable" onclick="switchTab('phase6')">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 6 · ab Woche 8</div>
+            <div class="card-step">Phase 06 · ab Woche 8</div>
             <h3>Testen, absichern, starten</h3>
           </div>
-          <span class="ampel ampel-green">Live-Betrieb</span>
+          <span class="ampel ampel-green">Produktion</span>
         </div>
-        <p>Ernstfall-Tests, Sicherheits-Check, Recht &amp; Datenschutz, Alarm &amp; Backup, Beta mit Freunden &amp; Wartungsplan.</p>
-        <p><strong>Ergebnis:</strong> Stabiler Alltagsbetrieb mit Kostenkontrolle und Notaus.</p>
+        <p>Ernstfall-Tests, Sicherheits-Audit, Recht &amp; Datenschutz, Alarm &amp; Backup, Beta mit Freunden &amp; Wartungsplan.</p>
+        <p><strong>Deliverable:</strong> Stabiler Alltagsbetrieb mit Kostenkontrolle und Notaus.</p>
       </div>
     </div>
 
+    <div class="section-title">Betriebsprotokoll &amp; Startparameter</div>
     <div class="grid-2">
       <div class="card searchable">
         <div class="card-header">
           <div>
-            <div class="card-step">Arbeitsweise</div>
-            <h3>🔄 Der Kreislauf &amp; Goldene Regeln mit Claude</h3>
+            <div class="card-step">Workflow-Loop</div>
+            <h3>Arbeitsweise &amp; Goldene Regeln mit Claude</h3>
           </div>
         </div>
-        <p><strong>Kreislauf:</strong> Ziel → Plan prüfen → Kleiner Schritt → Testen → Speichern (Git)</p>
+        <p><strong>Zyklus:</strong> Ziel → Plan prüfen → Kleiner Schritt → Testen → Speichern (Git)</p>
         <ul>
-          <li><strong>Immer zuerst den Plan prüfen</strong>, dann bauen lassen.</li>
-          <li><strong>Kleine Aufgaben</strong> formulieren, die in einen Satz passen.</li>
+          <li><strong>Immer zuerst den Plan prüfen</strong>, bevor Code geschrieben wird.</li>
+          <li><strong>Kleine Aufgaben</strong> formulieren, die in einen einzigen Satz passen.</li>
           <li><strong>Nach jedem Schritt testen und speichern</strong> (Git-Commit).</li>
-          <li><strong>Keys nie in den Chat kopieren</strong> – sie gehören ausschließlich in <code>.env</code>.</li>
-          <li>Bei Unklarheit immer sagen: <em>„Erkläre es einfach.“</em></li>
+          <li><strong>Keys niemals in den Chat kopieren</strong> – sie gehören ausschließlich in <code>.env</code>.</li>
+          <li>Bei Unklarheit anweisen: <em>„Erkläre es einfach.“</em></li>
         </ul>
       </div>
 
       <div class="card searchable">
         <div class="card-header">
           <div>
-            <div class="card-step">Start-Check</div>
-            <h3>❓ Vier Fragen für Tims Start</h3>
+            <div class="card-step">Initialisierung</div>
+            <h3>Vier Parameter für Tims Start</h3>
           </div>
         </div>
         <ul>
-          <li><strong>MacBook:</strong> Welches Modell und welches macOS? Läuft es aktuell stabil?</li>
-          <li><strong>Handy:</strong> iPhone (Push ab iOS 16.4 über Home-Bildschirm) oder Android?</li>
-          <li><strong>Zeit:</strong> Wie viele Stunden pro Woche kann Tim einplanen (Empfehlung: 1–2 Std./Tag)?</li>
-          <li><strong>Quellen &amp; Budget:</strong> Welche Portale zuerst? Wie viel darf der KI-Betrieb (API) pro Monat kosten?</li>
+          <li><strong>MacBook:</strong> Welches Modell und welches macOS? Läuft das System aktuell stabil?</li>
+          <li><strong>Handy:</strong> iPhone (Web-Push ab iOS 16.4 über Home-Bildschirm) oder Android?</li>
+          <li><strong>Zeitbudget:</strong> Wie viele Stunden pro Woche sind realistisch (Richtwert: 1–2 Std./Tag)?</li>
+          <li><strong>Quellen &amp; Budget:</strong> Welche Portale zuerst? Welches monatliche Ausgabenlimit gilt für die KI-API?</li>
         </ul>
         <div class="callout warn">
-          <strong>Wichtig zu Kosten:</strong> Das Claude-Abo deckt Claude Desktop / Claude Code ab (mit 5-Stunden- &amp; Wochenlimits). Der KI-Filter im Live-Betrieb läuft über die <strong>API</strong> und wird separat nach Verbrauch abgerechnet – unbedingt Ausgabenlimit setzen!
+          <strong>Kostenarchitektur:</strong> Das Claude-Abo deckt Claude Desktop / Claude Code ab (mit 5-Stunden- &amp; Wochenlimits). Der KI-Filter im Live-Betrieb läuft über die <strong>API</strong> und wird separat nach Verbrauch abgerechnet – Ausgabenlimit direkt beim Anbieter setzen.
         </div>
       </div>
     </div>
@@ -890,12 +1172,12 @@
   <section id="prompts" class="section-panel">
     <div class="phase-hero">
       <div>
-        <span class="phase-meta">Schnellzugriff · 1-Klick-Kopie</span>
-        <h2>Alle Claude-Prompts, Dateien &amp; Vorlagen auf einen Blick</h2>
-        <p>Alle fertigen Aufträge für Claude / Claude Code sowie die Projektdatei <code>CLAUDE.md</code>, Terminal-Befehle und Farbwerte aus sämtlichen Präsentationen gesammelt zum direkten Kopieren.</p>
+        <span class="phase-meta">Command Repository · 1-Klick-Kopie</span>
+        <h2>Alle Claude-Prompts, Dateien &amp; Vorlagen</h2>
+        <p>Sämtliche Aufträge für Claude und Claude Code sowie die Projektanweisung <code>CLAUDE.md</code> und Textvorlagen aus allen sieben Dokumenten gesammelt zum direkten Kopieren.</p>
       </div>
       <div>
-        <button class="btn-secondary" onclick="copyAllPrompts()">📋 Alle Prompts auf einmal kopieren</button>
+        <button class="btn-secondary" onclick="copyAllPrompts()">Gesamtes Paket kopieren</button>
       </div>
     </div>
 
@@ -904,15 +1186,15 @@
       <div class="card searchable">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 1 · Schritt 6</div>
+            <div class="card-step">Phase 01 · Schritt 6</div>
             <h3>Projektbrief mit Gegenfragen erstellen</h3>
           </div>
         </div>
         <p>Lässt Claude zuerst 5 gezielte Rückfragen stellen und danach einen einseitigen Projektbrief formulieren.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Prompt an Claude</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Claude</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Ich baue eine App namens Dropline. Hier sind mein Ziel-Satz, meine Funktionsliste und meine Quellen-Ergebnisse: [einfügen]. Stelle mir zuerst genau fünf Fragen, eine nach der anderen. Schreibe danach einen Projektbrief auf einer Seite mit: Ziel, MVP, Nicht-Ziele, Quellen, Risiken, Erfolgskriterien. Nutze einfache Sprache.</div>
         </div>
@@ -922,15 +1204,15 @@
       <div class="card searchable">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 1 · Kurzversion</div>
+            <div class="card-step">Phase 01 · Kurzversion</div>
             <h3>Projektbrief (Kompakt-Auftrag)</h3>
           </div>
         </div>
         <p>Alternative Kurzform aus der Gesamt-Roadmap für den schnellen Start in Woche 1.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Prompt an Claude</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Claude</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Hilf mir, einen Projektbrief für Dropline zu schreiben: Ziel, MVP-Funktionen, was ich bewusst weglasse, Risiken. Stelle mir zuerst fünf Fragen, die du dafür wissen musst.</div>
         </div>
@@ -940,15 +1222,15 @@
       <div class="card searchable">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 2 · Schritt 2</div>
+            <div class="card-step">Phase 02 · Schritt 2</div>
             <h3>Erster Test im Tab „Code“</h3>
           </div>
         </div>
         <p>Prüft nach der Installation von Claude Desktop, ob der Projektordner <code>dropline</code> korrekt erkannt wird.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Prompt an Claude Code</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Claude Code</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Erkläre mir in einfachen Worten, was du in diesem Ordner tun kannst.</div>
         </div>
@@ -958,15 +1240,15 @@
       <div class="card searchable">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 2 · Schritt 4</div>
+            <div class="card-step">Phase 02 · Schritt 4</div>
             <h3>Git &amp; GitHub verbinden</h3>
           </div>
         </div>
         <p>Richtet die Versionsverwaltung ein und verknüpft den lokalen Ordner mit Tims privatem GitHub-Repository.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Prompt an Claude Code</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Claude Code</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Richte Git ein und verbinde es mit meinem GitHub-Repository.</div>
         </div>
@@ -976,15 +1258,15 @@
       <div class="card searchable">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 2 · Schritt 5 · Datei</div>
+            <div class="card-step">Phase 02 · Schritt 5 · Konfigurationsdatei</div>
             <h3>Projektanweisung: <code>CLAUDE.md</code></h3>
           </div>
         </div>
         <p>Liegt direkt im Hauptordner <code>dropline/CLAUDE.md</code> und wird von Claude zu Beginn jeder Sitzung gelesen.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Dateiinhalt CLAUDE.md</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Datei // CLAUDE.md</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content"># Dropline
 Ziel: Bike-Scout-App für Tim.
@@ -1002,15 +1284,15 @@ Ziel: Bike-Scout-App für Tim.
       <div class="card searchable">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 2 · Schritt 7</div>
+            <div class="card-step">Phase 02 · Schritt 7</div>
             <h3>Projekt anlegen &amp; „Hallo Dropline“ starten</h3>
           </div>
         </div>
         <p>Erstellt das Grundgerüst der Web-App und startet die erste lokale Testseite im Browser.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Prompt an Claude Code</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Claude Code</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Richte ein neues Web-App-Projekt namens Dropline ein. Zeige eine Startseite mit dem Text „Hallo Dropline“. Starte die Seite lokal und sag mir, welche Adresse ich im Browser öffnen soll. Erkläre jeden Schritt in einfachen Worten und frage nach, bevor du Programme installierst oder Dateien löschst.</div>
         </div>
@@ -1020,15 +1302,15 @@ Ziel: Bike-Scout-App für Tim.
       <div class="card searchable">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 3 · Schritt 1</div>
+            <div class="card-step">Phase 03 · Schritt 1</div>
             <h3>Datenbank mit 4 Tabellen anlegen</h3>
           </div>
         </div>
         <p>Erstellt die Grundstruktur für Treffer, Quellen, Themenprofile und KI-Bewertungen.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Prompt an Claude Code</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Claude Code</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Lege die Datenbank mit den Tabellen Treffer, Quelle, Themenprofil und Bewertung an und erkläre mir jede Spalte.</div>
         </div>
@@ -1038,15 +1320,15 @@ Ziel: Bike-Scout-App für Tim.
       <div class="card searchable">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 3 · Schritt 3</div>
+            <div class="card-step">Phase 03 · Schritt 3</div>
             <h3>KI-Filter mit Ampel &amp; 10 Tests bauen</h3>
           </div>
         </div>
         <p>Bewertet Inserate nach Tims Bike-Kriterien und nutzt den API-Key sicher aus der <code>.env</code>-Datei.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Prompt an Claude Code</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Claude Code</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Baue den Filter: Er bekommt Titel, Preis und Beschreibung eines Bike-Inserats und liefert als Ergebnis eine Ampel (grün, gelb, rot), eine Begründung in einem Satz und eine Liste von Warnzeichen. Prüfe nach diesen Kriterien: [Größe, Federweg, Preislimit]. Der API-Key kommt aus der .env-Datei. Schreibe außerdem Tests mit 10 Beispiel-Inseraten.</div>
         </div>
@@ -1056,15 +1338,15 @@ Ziel: Bike-Scout-App für Tim.
       <div class="card searchable">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 4 · Schritt 2</div>
+            <div class="card-step">Phase 04 · Schritt 2</div>
             <h3>Design-System &amp; Beispielkarte erstellen</h3>
           </div>
         </div>
         <p>Legt die Dropline-Farbwelt (Nachtblau bis Eis + Ampelfarben) fest, bevor alle Screens gebaut werden.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Prompt an Claude Code</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Claude Code</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Lege ein Design-System für Dropline an: Farben Nachtblau, Blau, Himmel und Eis, Ampelfarben Grün, Gelb, Rot, runde Karten, große Schrift. Zeige mir eine Beispielkarte für ein Bike-Angebot, bevor du es überall einsetzt.</div>
         </div>
@@ -1074,15 +1356,15 @@ Ziel: Bike-Scout-App für Tim.
       <div class="card searchable">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 4 · Schritt 3</div>
+            <div class="card-step">Phase 04 · Schritt 3</div>
             <h3>Screen 1: Mobile Treffer-Liste bauen</h3>
           </div>
         </div>
         <p>Baut den ersten Screen mit Entwurfs-Freigabe auf Basis von Tims Papier-Skizze.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Prompt an Claude Code</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Claude Code</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Baue Screen 1: die Treffer-Liste als mobile Web-App mit Foto, Preis, Ort und Ampel pro Karte. Ein Tipp öffnet die Details. Zeige mir zuerst einen Entwurf zur Freigabe, bevor du alles baust. Nutze meine Skizze aus Phase 1 [Foto anhängen].</div>
         </div>
@@ -1092,15 +1374,15 @@ Ziel: Bike-Scout-App für Tim.
       <div class="card searchable">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 5 · Schritt 6</div>
+            <div class="card-step">Phase 05 · Schritt 6</div>
             <h3>Freigabe-Schranke &amp; Sicherheitstests</h3>
           </div>
         </div>
         <p>Beweist per automatisiertem Test, dass ohne gespeichertes Ja kein Versand möglich ist.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Prompt an Claude Code</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Claude Code</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Schreibe automatische Tests, die beweisen: Ohne gespeichertes Ja läuft kein Versand-Code. Teste auch Nein, geänderten Text nach der Freigabe, Doppeltippen und das Tageslimit. Erkläre mir jedes Ergebnis.</div>
         </div>
@@ -1110,15 +1392,15 @@ Ziel: Bike-Scout-App für Tim.
       <div class="card searchable">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 6 · Schritt 2</div>
+            <div class="card-step">Phase 06 · Schritt 2</div>
             <h3>Umfassender Sicherheits- &amp; Prompt-Injection-Check</h3>
           </div>
         </div>
         <p>Prüft Code auf geleakte Keys, Login-Lücken, offene Datenbank-Regeln und manipulierte Inseratstexte.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Prompt an Claude Code</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Claude Code</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Prüfe das Projekt auf Sicherheitsrisiken: Suche nach Keys im Code, fehlenden Login-Prüfungen, offenen Datenbank-Regeln und Stellen, an denen ohne Freigabe gesendet werden könnte. Prüfe auch, ob Texte aus Inseraten als Befehle behandelt werden könnten. Erkläre die Funde einfach und schlage Lösungen vor.</div>
         </div>
@@ -1128,15 +1410,15 @@ Ziel: Bike-Scout-App für Tim.
       <div class="card searchable">
         <div class="card-header">
           <div>
-            <div class="card-step">Phase 1 · Schritt 1 · Vorlage</div>
+            <div class="card-step">Phase 01 &amp; 05 · Textvorlagen</div>
             <h3>Ziel-Satz &amp; Verkäufer-Nachricht</h3>
           </div>
         </div>
         <p>Vorlage für den Projekt-Zielsatz und die Standard-Anfrage an Verkäufer aus Phase 5.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Vorlagen zum Anpassen</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Vorlagen // Text</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">ZIEL-SATZ:
 Dropline hilft Tim beim Finden gebrauchter Downhill-Bikes, damit er gute Angebote vor anderen sieht.
@@ -1150,15 +1432,15 @@ Hallo, ist das Bike noch verfügbar? Gibt es eine Rechnung und wie lautet die Ra
       <div class="card searchable">
         <div class="card-header">
           <div>
-            <div class="card-step">Notfall- &amp; Lern-Prompts</div>
+            <div class="card-step">System-Steuerung · Rückfragen</div>
             <h3>Wenn etwas klemmt oder unklar ist</h3>
           </div>
         </div>
-        <p>Kurze Sätze aus Phase 2 &amp; Arbeitsweise, wenn ein Fehler auftaucht oder ein Befehl unverständlich ist.</p>
+        <p>Kurze Steuerbefehle aus Phase 2 &amp; Arbeitsweise, wenn ein Fehler auftritt oder ein Befehl unverständlich ist.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Hilfe-Sätze für Claude</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Steuer-Prompts // Claude</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">1) Erkläre es einfach.
 2) Erkläre diesen Befehl in einfachen Worten.
@@ -1173,42 +1455,42 @@ Hallo, ist das Bike noch verfügbar? Gibt es eine Rechnung und wie lautet die Ra
   <section id="phase1" class="section-panel">
     <div class="phase-hero">
       <div>
-        <span class="phase-meta">Phase 1 · Woche 1 · Erst denken, dann bauen</span>
+        <span class="phase-meta">Phase 01 · Woche 1 · Erst denken, dann bauen</span>
         <h2>Vision und Umfang klären</h2>
-        <p>Fünf kurze Tage à 1–2 Stunden. Ziel dieser Woche ist ein klarer, einseitiger Projektbrief, geprüfte Quellen und eine gemessene Zeit-Messlatte, bevor die erste Zeile Code entsteht.</p>
+        <p>Fünf fokussierte Tage à 1–2 Stunden. Ziel dieser Woche ist ein einseitiger Projektbrief, geprüfte Datenquellen und eine gemessene Zeit-Messlatte, bevor die erste Zeile Code entsteht.</p>
       </div>
       <div class="phase-tags">
-        <span class="tag">Tag 1: Ziel</span>
-        <span class="tag">Tag 2: Funktionen</span>
-        <span class="tag">Tag 3: Quellen</span>
-        <span class="tag">Tag 4: Zeittest &amp; Skizzen</span>
-        <span class="tag">Tag 5: Projektbrief</span>
+        <span class="tag">Tag 1 // Ziel</span>
+        <span class="tag">Tag 2 // Funktionen</span>
+        <span class="tag">Tag 3 // Quellen</span>
+        <span class="tag">Tag 4 // Zeittest &amp; Skizzen</span>
+        <span class="tag">Tag 5 // Projektbrief</span>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="card searchable">
-        <div class="card-step">Schritt 1 von 6</div>
-        <h3>🎯 Das Ziel in einem Satz</h3>
+        <div class="card-step">Schritt 01 / 06</div>
+        <h3>Das Ziel in einem Satz</h3>
         <p><strong>Formel:</strong> Dropline hilft <em>[wem?]</em> bei <em>[was?]</em>, damit <em>[welcher Nutzen?]</em>.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Beispiel-Zielsatz</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Beispiel // Zielsatz</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Dropline hilft Tim beim Finden gebrauchter Downhill-Bikes, damit er gute Angebote vor anderen sieht.</div>
         </div>
-        <p><strong>Prüffragen:</strong> Ist der Satz kurz und klar? Kann man den Erfolg messen?</p>
+        <p><strong>Prüfkriterien:</strong> Ist der Satz kurz und eindeutig? Lässt sich der Erfolg objektiv messen?</p>
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Schritt 2 von 6</div>
-        <h3>📦 Funktionen sortieren: Muss, Kann, Später</h3>
-        <p><strong>MVP</strong> = das kleinste Produkt, das schon nützlich ist. Regel: <em>Lieber wenige Funktionen, die funktionieren, als viele halbe.</em></p>
+        <div class="card-step">Schritt 02 / 06</div>
+        <h3>Funktionen sortieren: Muss, Kann, Später</h3>
+        <p><strong>MVP</strong> = das kleinste Produkt, das bereits echten Nutzen stiftet. Grundsatz: <em>Lieber wenige Funktionen, die stabil laufen, als viele halbe.</em></p>
         <div class="grid-3" style="margin-bottom:0">
-          <div style="background:#f0fdf4; padding:0.75rem; border-radius:9px; border:1px solid #bbf7d0;">
-            <strong style="color:#15803d;">MUSS (MVP)</strong>
-            <ul style="margin-top:0.4rem;">
+          <div class="tier-box" style="border-color: var(--green-border);">
+            <span class="tier-title" style="color: #6ee7b7;">Muss (MVP)</span>
+            <ul>
               <li>Treffer-Liste</li>
               <li>Ampel mit Warnzeichen</li>
               <li>Push-Meldung aufs Handy</li>
@@ -1216,18 +1498,18 @@ Hallo, ist das Bike noch verfügbar? Gibt es eine Rechnung und wie lautet die Ra
               <li>Login nur für Tim</li>
             </ul>
           </div>
-          <div style="background:#eff6ff; padding:0.75rem; border-radius:9px; border:1px solid #bfdbfe;">
-            <strong style="color:#1d4ed8;">KANN</strong>
-            <ul style="margin-top:0.4rem;">
+          <div class="tier-box" style="border-color: rgba(56, 189, 248, 0.3);">
+            <span class="tier-title" style="color: var(--accent-cyan);">Kann</span>
+            <ul>
               <li>Preisverlauf</li>
               <li>Merkliste</li>
               <li>Entwurf &amp; Ja/Nein (Phase 5)</li>
               <li>Kalender-Abgleich</li>
             </ul>
           </div>
-          <div style="background:#f8fafc; padding:0.75rem; border-radius:9px; border:1px solid #cbd5e1;">
-            <strong style="color:#475569;">SPÄTER</strong>
-            <ul style="margin-top:0.4rem;">
+          <div class="tier-box">
+            <span class="tier-title" style="color: var(--text-secondary);">Später</span>
+            <ul>
               <li>Weitere Themenprofile</li>
               <li>Mehrere Nutzer</li>
               <li>App Store</li>
@@ -1238,18 +1520,18 @@ Hallo, ist das Bike noch verfügbar? Gibt es eine Rechnung und wie lautet die Ra
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Schritt 3 von 6</div>
-        <h3>🔍 Quellen prüfen: Was ist erlaubt?</h3>
+        <div class="card-step">Schritt 03 / 06</div>
+        <h3>Quellen prüfen: Was ist erlaubt?</h3>
         <ol>
-          <li>Darf man automatisch abfragen? (Nutzungsbedingungen lesen)</li>
-          <li>Gibt es einen Feed oder eine offizielle Schnittstelle (API)?</li>
+          <li>Darf automatisch abgefragt werden? (Nutzungsbedingungen lesen)</li>
+          <li>Existiert ein Feed oder eine offizielle Schnittstelle (API)?</li>
           <li>Gibt es E-Mail-Benachrichtigungen (Suchagent)?</li>
-          <li>Wie oft darf man abfragen?</li>
+          <li>Welches Abfrage-Intervall ist zulässig?</li>
         </ol>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Quellentyp</th><th>Weg</th><th>Bewertung</th></tr>
+              <tr><th>Quellentyp</th><th>Technischer Weg</th><th>Bewertung</th></tr>
             </thead>
             <tbody>
               <tr><td>Händler-Shop mit Feed</td><td>Feed / API</td><td><span class="ampel ampel-green"><span class="dot dot-green"></span>Grün</span></td></tr>
@@ -1261,18 +1543,18 @@ Hallo, ist das Bike noch verfügbar? Gibt es eine Rechnung und wie lautet die Ra
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Schritt 4 von 6</div>
-        <h3>⏱️ Interaktiver Zeittest: Die Messlatte</h3>
-        <p>Miss bei echten Inseraten, wie viele Minuten nach Veröffentlichung die Portal-Mail ankommt.</p>
+        <div class="card-step">Schritt 04 / 06</div>
+        <h3>Interaktiver Zeittest: Die Messlatte</h3>
+        <p>Miss bei echten Inseraten, wie viele Minuten nach Veröffentlichung die klassische Portal-Mail eintrifft.</p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr><th>Inserat</th><th>Online (Min.)</th><th>Portal-Mail (Min.)</th><th>Vorsprung</th></tr>
             </thead>
             <tbody id="timetest-body">
-              <tr><td>Bike 1</td><td><input type="number" class="calc-input tt-on" value="0" min="0" oninput="calcTimeTest()"></td><td><input type="number" class="calc-input tt-mail" value="18" min="0" oninput="calcTimeTest()"></td><td class="tt-diff">18 Min.</td></tr>
-              <tr><td>Bike 2</td><td><input type="number" class="calc-input tt-on" value="0" min="0" oninput="calcTimeTest()"></td><td><input type="number" class="calc-input tt-mail" value="25" min="0" oninput="calcTimeTest()"></td><td class="tt-diff">25 Min.</td></tr>
-              <tr><td>Bike 3</td><td><input type="number" class="calc-input tt-on" value="0" min="0" oninput="calcTimeTest()"></td><td><input type="number" class="calc-input tt-mail" value="14" min="0" oninput="calcTimeTest()"></td><td class="tt-diff">14 Min.</td></tr>
+              <tr><td>Bike 01</td><td><input type="number" class="calc-input tt-on" value="0" min="0" oninput="calcTimeTest()"></td><td><input type="number" class="calc-input tt-mail" value="18" min="0" oninput="calcTimeTest()"></td><td class="tt-diff" style="font-family:var(--font-mono); color:var(--accent-cyan);">18 Min.</td></tr>
+              <tr><td>Bike 02</td><td><input type="number" class="calc-input tt-on" value="0" min="0" oninput="calcTimeTest()"></td><td><input type="number" class="calc-input tt-mail" value="25" min="0" oninput="calcTimeTest()"></td><td class="tt-diff" style="font-family:var(--font-mono); color:var(--accent-cyan);">25 Min.</td></tr>
+              <tr><td>Bike 03</td><td><input type="number" class="calc-input tt-on" value="0" min="0" oninput="calcTimeTest()"></td><td><input type="number" class="calc-input tt-mail" value="14" min="0" oninput="calcTimeTest()"></td><td class="tt-diff" style="font-family:var(--font-mono); color:var(--accent-cyan);">14 Min.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1282,21 +1564,21 @@ Hallo, ist das Bike noch verfügbar? Gibt es eine Rechnung und wie lautet die Ra
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Schritt 5 &amp; 6 von 6</div>
-        <h3>✏️ Papier-Skizzen &amp; Projektbrief</h3>
-        <p>Zeichne die 4 Basis-Screens auf Papier (<strong>Treffer-Liste, Detailansicht, Themenprofile, Einstellungen</strong>), fotografiere sie und lade sie in den Claude-Chat hoch.</p>
+        <div class="card-step">Schritt 05 &amp; 06 / 06</div>
+        <h3>Papier-Skizzen &amp; Projektbrief</h3>
+        <p>Skizziere die 4 Basis-Screens auf Papier (<strong>Treffer-Liste, Detailansicht, Themenprofile, Einstellungen</strong>), fotografiere sie und lade sie in den Claude-Chat hoch.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Auftrag an Claude · Projektbrief</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Projektbrief</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Ich baue eine App namens Dropline. Hier sind mein Ziel-Satz, meine Funktionsliste und meine Quellen-Ergebnisse: [einfügen]. Stelle mir zuerst genau fünf Fragen, eine nach der anderen. Schreibe danach einen Projektbrief auf einer Seite mit: Ziel, MVP, Nicht-Ziele, Quellen, Risiken, Erfolgskriterien. Nutze einfache Sprache.</div>
         </div>
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Abschluss Phase 1</div>
-        <h3>✅ Fertig-Check &amp; Stolpersteine</h3>
+        <div class="card-step">Abnahme · Phase 01</div>
+        <h3>Fertig-Check &amp; Stolpersteine</h3>
         <ul class="checklist" data-phase="p1">
           <li class="check-item"><input type="checkbox" data-id="p1-1"><span>Das Ziel steht in einem Satz</span></li>
           <li class="check-item"><input type="checkbox" data-id="p1-2"><span>Muss, Kann und Später sind sortiert</span></li>
@@ -1306,7 +1588,7 @@ Hallo, ist das Bike noch verfügbar? Gibt es eine Rechnung und wie lautet die Ra
           <li class="check-item"><input type="checkbox" data-id="p1-6"><span>Der Projektbrief liegt auf einer Seite vor</span></li>
         </ul>
         <div class="callout warn">
-          <strong>Stolpersteine:</strong> Zu viele Funktionen → Liste halbieren. Ziel zu vage → Konkrete Minuten/Treffer nennen. Claude fragt zu viel → <em>„Stelle genau fünf Fragen, eine nach der anderen.“</em>
+          <strong>Korrekturen:</strong> Zu viele Funktionen → Liste halbieren. Ziel zu vage → Konkrete Minuten oder Treffer nennen. Claude fragt zu viel → <em>„Stelle genau fünf Fragen, eine nach der anderen.“</em>
         </div>
       </div>
     </div>
@@ -1316,23 +1598,23 @@ Hallo, ist das Bike noch verfügbar? Gibt es eine Rechnung und wie lautet die Ra
   <section id="phase2" class="section-panel">
     <div class="phase-hero">
       <div>
-        <span class="phase-meta">Phase 2 · Woche 2 · Ohne Vorkenntnisse</span>
+        <span class="phase-meta">Phase 02 · Woche 2 · Entwicklungsumgebung</span>
         <h2>Setup auf dem MacBook</h2>
-        <p>Fünf Tage à 1–2 Stunden: MacBook absichern, Claude Desktop mit dem Tab „Code“ starten, GitHub-Speicherstände einrichten, <code>CLAUDE.md</code> anlegen und „Hallo Dropline“ im Browser öffnen.</p>
+        <p>Fünf Tage à 1–2 Stunden: MacBook absichern, Claude Desktop mit dem Tab „Code“ starten, GitHub-Speicherstände einrichten, <code>CLAUDE.md</code> anlegen und „Hallo Dropline“ lokal öffnen.</p>
       </div>
       <div class="phase-tags">
-        <span class="tag">Tag 1: MacBook</span>
-        <span class="tag">Tag 2: Claude Code</span>
-        <span class="tag">Tag 3: Git &amp; GitHub</span>
-        <span class="tag">Tag 4: Regeln &amp; Konten</span>
-        <span class="tag">Tag 5: Erster Lauf</span>
+        <span class="tag">Tag 1 // MacBook</span>
+        <span class="tag">Tag 2 // Claude Code</span>
+        <span class="tag">Tag 3 // Git &amp; GitHub</span>
+        <span class="tag">Tag 4 // Regeln &amp; Konten</span>
+        <span class="tag">Tag 5 // Erster Lauf</span>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="card searchable">
-        <div class="card-step">Schritt 1 &amp; 2 von 7</div>
-        <h3>💻 MacBook vorbereiten &amp; Claude Code öffnen</h3>
+        <div class="card-step">Schritt 01 &amp; 02 / 07</div>
+        <h3>MacBook vorbereiten &amp; Claude Code öffnen</h3>
         <ul>
           <li><strong>System aktualisieren:</strong> macOS-Updates einspielen.</li>
           <li><strong>Backup anlegen:</strong> Time Machine oder iCloud sichern.</li>
@@ -1342,21 +1624,21 @@ Hallo, ist das Bike noch verfügbar? Gibt es eine Rechnung und wie lautet die Ra
         </ul>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Erster Test-Prompt</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Erster Ordner-Test</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Erkläre mir in einfachen Worten, was du in diesem Ordner tun kannst.</div>
         </div>
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Schritt 3 von 7</div>
-        <h3>⌨️ Terminal ohne Angst: Fünf Befehle</h3>
-        <p>Claude tippt fast alles selbst – diese fünf Grundlagen helfen beim Mitlesen (Klick kopiert den Befehl):</p>
+        <div class="card-step">Schritt 03 / 07</div>
+        <h3>Terminal-Grundlagen: Fünf Befehle</h3>
+        <p>Claude führt die meisten Befehle selbst aus – diese fünf Grundlagen helfen beim Mitlesen (Klick kopiert den Befehl):</p>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Befehl</th><th>Bedeutung</th><th>Kopie</th></tr>
+              <tr><th>Befehl</th><th>Funktion</th><th>Aktion</th></tr>
             </thead>
             <tbody>
               <tr><td><code>pwd</code></td><td>Zeigt aktuellen Ordnerpfad</td><td><button class="btn-secondary" onclick="copyRaw('pwd')">Kopieren</button></td></tr>
@@ -1368,13 +1650,13 @@ Hallo, ist das Bike noch verfügbar? Gibt es eine Rechnung und wie lautet die Ra
           </table>
         </div>
         <div class="callout danger">
-          <strong>Sicherheitsregel:</strong> Nie Befehle bestätigen, die du nicht verstehst oder die Dateien löschen!
+          <strong>Sicherheitsregel:</strong> Niemals Befehle bestätigen, die unklar sind oder Dateien löschen.
         </div>
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Schritt 4 &amp; 5 von 7</div>
-        <h3>🐙 GitHub-Speicherstände &amp; <code>CLAUDE.md</code></h3>
+        <div class="card-step">Schritt 04 &amp; 05 / 07</div>
+        <h3>GitHub-Speicherstände &amp; <code>CLAUDE.md</code></h3>
         <ol>
           <li>GitHub-Konto mit 2FA anlegen und privates Repository <code>dropline</code> erstellen.</li>
           <li>Nach jedem Arbeitsschritt einen Speicherstand (Commit) anlegen.</li>
@@ -1382,8 +1664,8 @@ Hallo, ist das Bike noch verfügbar? Gibt es eine Rechnung und wie lautet die Ra
         </ol>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">CLAUDE.md (Direkt kopieren)</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Datei // CLAUDE.md</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content"># Dropline
 Ziel: Bike-Scout-App für Tim.
@@ -1398,26 +1680,26 @@ Ziel: Bike-Scout-App für Tim.
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Schritt 6 &amp; 7 von 7</div>
-        <h3>🔑 Konten, <code>.env</code>-Regel &amp; „Hallo Dropline“</h3>
+        <div class="card-step">Schritt 06 &amp; 07 / 07</div>
+        <h3>Konten, <code>.env</code>-Regel &amp; „Hallo Dropline“</h3>
         <ul>
           <li><strong>Datenbank:</strong> z. B. Supabase oder Firebase.</li>
-          <li><strong>KI-API:</strong> Anthropic Console (Ausgabenlimit sofort setzen!).</li>
+          <li><strong>KI-API:</strong> Anthropic Console (Ausgabenlimit sofort setzen).</li>
           <li><strong>Hosting:</strong> z. B. Vercel (kann auch erst in Phase 4 erfolgen).</li>
-          <li><strong>Die .env-Regel:</strong> Keys gehören <em>nur</em> in <code>.env</code> – nie in Code, Chats oder GitHub.</li>
+          <li><strong>Die .env-Regel:</strong> Keys gehören <em>nur</em> in <code>.env</code> – niemals in Code, Chats oder GitHub.</li>
         </ul>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Auftrag an Claude Code · Erster Lauf</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Erster Lauf</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Richte ein neues Web-App-Projekt namens Dropline ein. Zeige eine Startseite mit dem Text „Hallo Dropline“. Starte die Seite lokal und sag mir, welche Adresse ich im Browser öffnen soll. Erkläre jeden Schritt in einfachen Worten und frage nach, bevor du Programme installierst oder Dateien löschst.</div>
         </div>
       </div>
 
       <div class="card searchable" style="grid-column: 1 / -1;">
-        <div class="card-step">Abschluss Phase 2</div>
-        <h3>✅ Fertig-Check für Phase 2</h3>
+        <div class="card-step">Abnahme · Phase 02</div>
+        <h3>Fertig-Check für Phase 2</h3>
         <div class="grid-2" style="margin-bottom:0">
           <ul class="checklist" data-phase="p2">
             <li class="check-item"><input type="checkbox" data-id="p2-1"><span>MacBook ist aktuell und gesichert (Backup)</span></li>
@@ -1438,23 +1720,23 @@ Ziel: Bike-Scout-App für Tim.
   <section id="phase3" class="section-panel">
     <div class="phase-hero">
       <div>
-        <span class="phase-meta">Phase 3 · Woche 3–4 · Das Herzstück</span>
+        <span class="phase-meta">Phase 03 · Woche 3–4 · Kernlogik</span>
         <h2>Der Kern: Suche und KI-Filter</h2>
-        <p>Zwei Wochen, fünf Bausteine: Datenbank, erste Quelle, KI-Ampel-Filter, Zeitplaner ohne Doppelte und Telegram-Benachrichtigung. Nach Phase 3 funktioniert Dropline bereits als zuverlässiger Scout auf dem Handy!</p>
+        <p>Zwei Wochen, fünf Bausteine: Datenbank, erste Quelle, KI-Ampel-Filter, Zeitplaner ohne Doppelte und Telegram-Benachrichtigung. Nach Phase 3 arbeitet Dropline bereits als voll funktionsfähiger Scout.</p>
       </div>
       <div class="phase-tags">
-        <span class="tag">Tag 1–2: Datenmodell</span>
-        <span class="tag">Tag 3–5: Quelle</span>
-        <span class="tag">Tag 6–8: KI-Filter</span>
-        <span class="tag">Tag 9–10: Takt &amp; Kosten</span>
-        <span class="tag">Tag 11–14: Tests &amp; Telegram</span>
+        <span class="tag">Tag 1–2 // Datenmodell</span>
+        <span class="tag">Tag 3–5 // Quelle</span>
+        <span class="tag">Tag 6–8 // KI-Filter</span>
+        <span class="tag">Tag 9–10 // Takt &amp; Kosten</span>
+        <span class="tag">Tag 11–14 // Tests &amp; Telegram</span>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="card searchable">
-        <div class="card-step">Schritt 1 &amp; 2 von 7</div>
-        <h3>🗄️ Das Datenmodell (4 Tabellen) &amp; Erste Quelle</h3>
+        <div class="card-step">Schritt 01 &amp; 02 / 07</div>
+        <h3>Das Datenmodell (4 Tabellen) &amp; Erste Quelle</h3>
         <div class="table-wrap">
           <table>
             <thead>
@@ -1470,65 +1752,65 @@ Ziel: Bike-Scout-App für Tim.
         </div>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Auftrag an Claude Code · Datenbank</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Datenbank</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Lege die Datenbank mit den Tabellen Treffer, Quelle, Themenprofil und Bewertung an und erkläre mir jede Spalte.</div>
         </div>
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Schritt 3 von 7</div>
-        <h3>🚦 Der KI-Filter mit Ampel</h3>
+        <div class="card-step">Schritt 03 / 07</div>
+        <h3>Der KI-Filter mit Ampel</h3>
         <p>Eingang: <strong>Titel, Preis, Beschreibung</strong> → Ausgang: <strong>Ampel (Grün/Gelb/Rot), Begründung in 1 Satz, Warnzeichen-Liste</strong>.</p>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Auftrag an Claude Code · KI-Filter</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // KI-Filter</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Baue den Filter: Er bekommt Titel, Preis und Beschreibung eines Bike-Inserats und liefert als Ergebnis eine Ampel (grün, gelb, rot), eine Begründung in einem Satz und eine Liste von Warnzeichen. Prüfe nach diesen Kriterien: [Größe, Federweg, Preislimit]. Der API-Key kommt aus der .env-Datei.</div>
         </div>
         <div class="callout">
-          <strong>Beispiel-Ergebnis:</strong> <span class="ampel ampel-yellow">Gelb</span> – „Preis passt, aber die Rahmennummer wird nicht genannt.“ · Warnzeichen: <em>Rahmennummer fehlt</em>.
+          <strong>Beispiel-Output:</strong> <span class="ampel ampel-yellow">Gelb</span> — „Preis passt, aber die Rahmennummer wird nicht genannt.“ · Warnzeichen: <em>Rahmennummer fehlt</em>.
         </div>
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Schritt 4 &amp; 5 von 7</div>
-        <h3>💸 Kosten bremsen: Der Filter-Trichter</h3>
+        <div class="card-step">Schritt 04 &amp; 05 / 07</div>
+        <h3>Kosten bremsen: Der Filter-Trichter</h3>
         <p>Beispielrechnung für 100 eingehende Inserate:</p>
         <ul>
-          <li><strong>100 Inserate</strong> kommen rein</li>
-          <li>→ <strong>Regel-Vorfilter (0 € KI-Kosten):</strong> Sortiert nach Preis, Größe &amp; Region → <strong>30 bleiben übrig</strong></li>
+          <li><strong>100 Inserate</strong> treffen ein</li>
+          <li>→ <strong>Regel-Vorfilter (0 € KI-Kosten):</strong> Filtert nach Preis, Größe &amp; Region → <strong>30 verbleiben</strong></li>
           <li>→ <strong>KI-Filter (nur Titel &amp; Kerndaten, günstiges Modell):</strong> Prüft Details → <strong>5 Top-Treffer für Tim</strong></li>
           <li><strong>Zeitplaner-Regeln:</strong> Moderater Takt laut AGB, Link/ID-Abgleich gegen Doppelte, Protokoll für jeden Lauf.</li>
         </ul>
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Schritt 6 &amp; 7 von 7</div>
-        <h3>🧪 10 Test-Inserate (Ziel: ≥ 9/10) &amp; Telegram</h3>
+        <div class="card-step">Schritt 06 &amp; 07 / 07</div>
+        <h3>10 Test-Inserate (Ziel: ≥ 9/10) &amp; Telegram</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr><th>#</th><th>Test-Inserat</th><th>Soll-Ampel</th></tr>
             </thead>
             <tbody>
-              <tr><td>1</td><td>Downhill-Bike L, 2.200 €, Rechnung vorhanden</td><td><span class="ampel ampel-green">Grün</span></td></tr>
-              <tr><td>2</td><td>Enduro L, Vorkasse wird verlangt</td><td><span class="ampel ampel-red">Rot</span></td></tr>
-              <tr><td>3</td><td>Rahmen M, keine Rahmennummer</td><td><span class="ampel ampel-yellow">Gelb</span></td></tr>
-              <tr><td>4</td><td>Bike weit unter Marktpreis, Versand gewünscht</td><td><span class="ampel ampel-red">Rot</span></td></tr>
-              <tr><td>5</td><td>Downhill L, Sturz erwähnt</td><td><span class="ampel ampel-yellow">Gelb</span></td></tr>
-              <tr><td>6</td><td>Federgabel, Wartung belegt</td><td><span class="ampel ampel-green">Grün</span></td></tr>
+              <tr><td>01</td><td>Downhill-Bike L, 2.200 €, Rechnung vorhanden</td><td><span class="ampel ampel-green">Grün</span></td></tr>
+              <tr><td>02</td><td>Enduro L, Vorkasse wird verlangt</td><td><span class="ampel ampel-red">Rot</span></td></tr>
+              <tr><td>03</td><td>Rahmen M, keine Rahmennummer</td><td><span class="ampel ampel-yellow">Gelb</span></td></tr>
+              <tr><td>04</td><td>Bike weit unter Marktpreis, Versand gewünscht</td><td><span class="ampel ampel-red">Rot</span></td></tr>
+              <tr><td>05</td><td>Downhill L, Sturz erwähnt</td><td><span class="ampel ampel-yellow">Gelb</span></td></tr>
+              <tr><td>06</td><td>Federgabel, Wartung belegt</td><td><span class="ampel ampel-green">Grün</span></td></tr>
             </tbody>
           </table>
         </div>
-        <p><strong>Telegram-Regel:</strong> Nur <strong>Grün</strong> und <strong>Gelb</strong> aufs Handy senden (mit Titel, Preis, Ort, Ampel, Link). <strong>Rot</strong> wird nur im Protokoll gespeichert.</p>
+        <p><strong>Telegram-Regel:</strong> Nur <strong>Grün</strong> und <strong>Gelb</strong> aufs Handy senden (Titel, Preis, Ort, Ampel, Link). <strong>Rot</strong> wird ausschließlich im Protokoll gespeichert.</p>
       </div>
 
       <div class="card searchable" style="grid-column: 1 / -1;">
-        <div class="card-step">Abschluss Phase 3</div>
-        <h3>✅ Fertig-Check für Phase 3</h3>
+        <div class="card-step">Abnahme · Phase 03</div>
+        <h3>Fertig-Check für Phase 3</h3>
         <div class="grid-2" style="margin-bottom:0">
           <ul class="checklist" data-phase="p3">
             <li class="check-item"><input type="checkbox" data-id="p3-1"><span>Die vier Tabellen sind angelegt</span></li>
@@ -1549,45 +1831,45 @@ Ziel: Bike-Scout-App für Tim.
   <section id="phase4" class="section-panel">
     <div class="phase-hero">
       <div>
-        <span class="phase-meta">Phase 4 · Woche 5–6 · Mobile Web-App</span>
+        <span class="phase-meta">Phase 04 · Woche 5–6 · Mobile Web-App</span>
         <h2>Die App-Oberfläche</h2>
-        <p>Start als mobile Web-App (ein Code für iPhone &amp; Android, kein App Store nötig). Ein Screen nach dem anderen – zuerst den Entwurf freigeben, dann bauen lassen.</p>
+        <p>Start als mobile Web-App (ein Code für iPhone &amp; Android, kein App Store erforderlich). Ein Screen nach dem anderen – zuerst den Entwurf freigeben, dann umsetzen lassen.</p>
       </div>
       <div class="phase-tags">
-        <span class="tag">Tag 1–2: Design</span>
-        <span class="tag">Tag 3–6: 4 Screens</span>
-        <span class="tag">Tag 7–8: Login</span>
-        <span class="tag">Tag 9–11: Push</span>
-        <span class="tag">Tag 12–14: Handy-Test</span>
+        <span class="tag">Tag 1–2 // Design</span>
+        <span class="tag">Tag 3–6 // 4 Screens</span>
+        <span class="tag">Tag 7–8 // Login</span>
+        <span class="tag">Tag 9–11 // Push</span>
+        <span class="tag">Tag 12–14 // Handy-Test</span>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="card searchable">
-        <div class="card-step">Schritt 1 &amp; 2 von 7</div>
-        <h3>🎨 Dropline-Farbsystem &amp; UI-Regeln</h3>
-        <p>Klick auf eine Farbe kopiert den Hex-Code. Klare runde Karten, große Schrift, Einhand-Bedienung.</p>
+        <div class="card-step">Schritt 01 &amp; 02 / 07</div>
+        <h3>Dropline-Farbsystem &amp; UI-Regeln</h3>
+        <p>Klick auf eine Farbkachel kopiert den Hex-Code. Klare runde Karten, große Schrift, Einhand-Bedienung.</p>
         <div class="swatch-grid">
-          <div class="swatch" style="background:#0b192c" onclick="copyRaw('#0b192c')"><span>Nachtblau</span><small>#0b192c</small></div>
-          <div class="swatch" style="background:#1e4e8c" onclick="copyRaw('#1e4e8c')"><span>Blau</span><small>#1e4e8c</small></div>
-          <div class="swatch" style="background:#3b82f6" onclick="copyRaw('#3b82f6')"><span>Himmel</span><small>#3b82f6</small></div>
-          <div class="swatch light" style="background:#eff6ff" onclick="copyRaw('#eff6ff')"><span>Eis</span><small>#eff6ff</small></div>
-          <div class="swatch" style="background:#16a34a" onclick="copyRaw('#16a34a')"><span>Ampel Grün</span><small>#16a34a</small></div>
-          <div class="swatch" style="background:#d97706" onclick="copyRaw('#d97706')"><span>Ampel Gelb</span><small>#d97706</small></div>
-          <div class="swatch" style="background:#dc2626" onclick="copyRaw('#dc2626')"><span>Ampel Rot</span><small>#dc2626</small></div>
+          <div class="swatch" style="background:#0b192c" onclick="copyRaw('#0b192c')"><span>Nachtblau</span><small>#0B192C</small></div>
+          <div class="swatch" style="background:#1e4e8c" onclick="copyRaw('#1e4e8c')"><span>Blau</span><small>#1E4E8C</small></div>
+          <div class="swatch" style="background:#3b82f6" onclick="copyRaw('#3b82f6')"><span>Himmel</span><small>#3B82F6</small></div>
+          <div class="swatch light" style="background:#eff6ff" onclick="copyRaw('#eff6ff')"><span>Eis</span><small>#EFF6FF</small></div>
+          <div class="swatch" style="background:#16a34a" onclick="copyRaw('#16a34a')"><span>Ampel Grün</span><small>#16A34A</small></div>
+          <div class="swatch" style="background:#d97706" onclick="copyRaw('#d97706')"><span>Ampel Gelb</span><small>#D97706</small></div>
+          <div class="swatch" style="background:#dc2626" onclick="copyRaw('#dc2626')"><span>Ampel Rot</span><small>#DC2626</small></div>
         </div>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Auftrag an Claude Code · Design</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Design-System</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Lege ein Design-System für Dropline an: Farben Nachtblau, Blau, Himmel und Eis, Ampelfarben Grün, Gelb, Rot, runde Karten, große Schrift. Zeige mir eine Beispielkarte für ein Bike-Angebot, bevor du es überall einsetzt.</div>
         </div>
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Schritt 3 von 7</div>
-        <h3>📱 Die vier Screens nacheinander bauen</h3>
+        <div class="card-step">Schritt 03 / 07</div>
+        <h3>Die vier Screens nacheinander bauen</h3>
         <ol>
           <li><strong>Treffer-Liste:</strong> Karten mit Foto, Preis, Ort, Federweg/Größe und Ampel.</li>
           <li><strong>Detailansicht:</strong> Alle Infos, Warnzeichen, Original-Link &amp; „Entwurf erstellen“.</li>
@@ -1596,28 +1878,28 @@ Ziel: Bike-Scout-App für Tim.
         </ol>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Auftrag an Claude Code · Screen 1</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Screen 01</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Baue Screen 1: die Treffer-Liste als mobile Web-App mit Foto, Preis, Ort und Ampel pro Karte. Zeige mir zuerst einen Entwurf zur Freigabe. Nutze meine Skizze aus Phase 1 [Foto anhängen].</div>
         </div>
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Schritt 4, 5 &amp; 6 von 7</div>
-        <h3>🔐 Login, Push-Meldungen &amp; Installation</h3>
+        <div class="card-step">Schritt 04, 05 &amp; 06 / 07</div>
+        <h3>Login, Push-Meldungen &amp; Installation</h3>
         <ul>
-          <li><strong>Strenger Login:</strong> Zugang nur für Tims E-Mail + 2FA. Server- &amp; Datenbank-Regeln prüfen jeden Zugriff (ohne Login ist nichts sichtbar!).</li>
-          <li><strong>iPhone Push (ab iOS 16.4):</strong> Web-App im Safari über Teilen-Menü <em>„Zum Home-Bildschirm“</em> hinzufügen, danach Mitteilungen erlauben.</li>
+          <li><strong>Strenger Login:</strong> Zugang nur für Tims E-Mail + 2FA. Server- &amp; Datenbank-Regeln prüfen jeden Zugriff (ohne Login ist nichts sichtbar).</li>
+          <li><strong>iPhone Push (ab iOS 16.4):</strong> Web-App in Safari über Teilen-Menü <em>„Zum Home-Bildschirm“</em> hinzufügen, danach Mitteilungen erlauben.</li>
           <li><strong>Android Push:</strong> Im Browser <em>„Installieren“</em> wählen und Mitteilungen erlauben.</li>
-          <li><strong>Telegram bleibt Backup:</strong> Falls Push einmal hakt.</li>
-          <li><strong>App-URL geheim halten:</strong> Adresse nicht weitergeben.</li>
+          <li><strong>Telegram bleibt Backup:</strong> Falls Push einmal verzögert.</li>
+          <li><strong>App-URL geheim halten:</strong> Adresse nicht öffentlich teilen.</li>
         </ul>
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Abschluss Phase 4</div>
-        <h3>✅ Fertig-Check für Phase 4</h3>
+        <div class="card-step">Abnahme · Phase 04</div>
+        <h3>Fertig-Check für Phase 4</h3>
         <ul class="checklist" data-phase="p4">
           <li class="check-item"><input type="checkbox" data-id="p4-1"><span>Die vier Screens sind gebaut und getestet</span></li>
           <li class="check-item"><input type="checkbox" data-id="p4-2"><span>Das Design ist einheitlich (Blau und Ampel)</span></li>
@@ -1634,88 +1916,88 @@ Ziel: Bike-Scout-App für Tim.
   <section id="phase5" class="section-panel">
     <div class="phase-hero">
       <div>
-        <span class="phase-meta">Phase 5 · Woche 7 · Die wichtigste Sicherheitswoche</span>
+        <span class="phase-meta">Phase 05 · Woche 7 · Sicherheits-Schranke</span>
         <h2>Freigabe und Aktionen</h2>
-        <p>Die KI schreibt höfliche Entwürfe und schlägt Besichtigungstermine vor – aber eine harte technische Schranke sorgt dafür, dass <strong>ohne Tims gespeichertes Ja</strong> niemals eine E-Mail versendet wird.</p>
+        <p>Die KI formuliert höfliche Entwürfe und schlägt Besichtigungstermine vor – aber eine harte technische Schranke garantiert, dass <strong>ohne Tims gespeichertes Ja</strong> niemals eine E-Mail versendet wird.</p>
       </div>
       <div class="phase-tags">
-        <span class="tag">Tag 1: Entwurf</span>
-        <span class="tag">Tag 2: Freigabe-Schranke</span>
-        <span class="tag">Tag 3: Versand nach Ja</span>
-        <span class="tag">Tag 4: Termine</span>
-        <span class="tag">Tag 5: Verlauf &amp; Tests</span>
+        <span class="tag">Tag 1 // Entwurf</span>
+        <span class="tag">Tag 2 // Freigabe-Schranke</span>
+        <span class="tag">Tag 3 // Versand nach Ja</span>
+        <span class="tag">Tag 4 // Termine</span>
+        <span class="tag">Tag 5 // Verlauf &amp; Tests</span>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="card searchable">
-        <div class="card-step">Schritt 1 &amp; 2 von 7 · Interaktive Demo</div>
-        <h3>🛡️ Die Freigabe-Schranke live ausprobieren</h3>
+        <div class="card-step">Schritt 01 &amp; 02 / 07 · Interaktive Simulation</div>
+        <h3>Die Freigabe-Schranke testen</h3>
         <p><strong>Die 3 Schranken-Regeln:</strong> (1) Nur Status <em>„Freigegeben“</em> öffnet den Versand – und nur einmal. (2) Ein <em>Nein</em> beendet endgültig. (3) Textänderung nach Ja setzt den Status zurück auf <em>„Wartet auf Ja“</em>.</p>
 
-        <div class="phone-mock">
-          <div class="phone-bar"><span>9:41 · Dropline</span><span>5G</span></div>
-          <div style="font-weight:700; font-size:0.95rem; margin-bottom:0.5rem;">Dropline wartet auf dein Okay</div>
-          <div class="phone-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
-              <strong>Downhill-Bike, L · 2.200 €</strong>
+        <div class="device-frame">
+          <div class="device-status-bar"><span>09:41 // DROPLINE GATE</span><span>SECURE 5G</span></div>
+          <div style="font-weight:600; font-size:0.92rem; color:#fff; margin-bottom:0.6rem;">Freigabe erforderlich</div>
+          <div class="device-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+              <strong style="font-size:0.88rem;">Downhill-Bike, L · 2.200 €</strong>
               <span class="ampel ampel-green">Grün</span>
             </div>
-            <div style="font-size:0.78rem; color:#94a3b8; margin-bottom:0.35rem;">Entwurf an Verkäufer (editierbar):</div>
-            <textarea id="sim-draft" rows="3" oninput="simEditDraft()" style="width:100%; background:#0f172a; color:#f8fafc; border:1px solid #475569; border-radius:7px; padding:0.45rem; font-size:0.8rem;">Hallo, ist das Bike noch verfügbar? Gibt es eine Rechnung und wie lautet die Rahmennummer? Viele Grüße, Tim</textarea>
+            <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted); margin-bottom:0.4rem;">Entwurf an Verkäufer (editierbar):</div>
+            <textarea id="sim-draft" rows="3" class="device-textarea" oninput="simEditDraft()">Hallo, ist das Bike noch verfügbar? Gibt es eine Rechnung und wie lautet die Rahmennummer? Viele Grüße, Tim</textarea>
           </div>
-          <div id="sim-status" style="font-size:0.82rem; padding:0.45rem 0.65rem; border-radius:8px; background:#1e293b; border:1px solid #334155;">
-            Status: <strong style="color:#fbbf24;">Wartet auf Ja</strong> (Versand blockiert)
+          <div id="sim-status" style="font-family:var(--font-mono); font-size:0.76rem; padding:0.5rem 0.7rem; border-radius:8px; background:rgba(15,23,42,0.9); border:1px solid var(--border-subtle);">
+            STATUS: <strong style="color:#fcd34d;">WARTET AUF JA</strong> (Versand gesperrt)
           </div>
           <div class="btn-row">
             <button class="sim-btn sim-yes" onclick="simApprove()">Ja, senden</button>
             <button class="sim-btn sim-no" onclick="simReject()">Nein</button>
-            <button class="sim-btn sim-reset" onclick="simReset()">↺</button>
+            <button class="sim-btn sim-reset" onclick="simReset()">Reset</button>
           </div>
         </div>
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Schritt 3, 4 &amp; 5 von 7</div>
-        <h3>✉️ Versand, Besichtigungstermine &amp; Verlauf</h3>
+        <div class="card-step">Schritt 03, 04 &amp; 05 / 07</div>
+        <h3>Versand, Besichtigungstermine &amp; Verlauf</h3>
         <ul>
           <li><strong>Versand-Regeln:</strong> E-Mail-Zugang nur über App-Passwort/Token in <code>.env</code> (kein Hauptpasswort). Erste Tests nur an Tims eigene Adresse. Keine Anhänge, keine Zahlungswünsche.</li>
-          <li><strong>Termine:</strong> Verkäufer antwortet → KI liest Zeit &amp; Ort → Kalender prüft nur freie/belegte Zeiten → Tim bestätigt Vorschlag mit Ja.</li>
+          <li><strong>Termine:</strong> Verkäufer antwortet → KI extrahiert Zeit &amp; Ort → Kalender prüft nur freie/belegte Zeiten → Tim bestätigt Vorschlag mit Ja.</li>
           <li><strong>Sicher zur Besichtigung:</strong> Tagsüber treffen, nicht allein hingehen, Rahmennummer &amp; Rechnung vor Ort prüfen, erst dann bezahlen.</li>
         </ul>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Zeit</th><th>Aktion</th><th>Status</th><th>Von</th></tr>
+              <tr><th>Zeit</th><th>Aktion</th><th>Status</th><th>Akteur</th></tr>
             </thead>
             <tbody>
-              <tr><td>09:12</td><td>Entwurf erstellt</td><td>wartet auf Ja</td><td>Dropline</td></tr>
-              <tr><td>09:14</td><td>Freigabe erteilt</td><td>Ja</td><td>Tim</td></tr>
-              <tr><td>09:14</td><td>E-Mail gesendet</td><td>ok</td><td>Dropline</td></tr>
-              <tr><td>12:41</td><td>Terminvorschlag</td><td>wartet auf Ja</td><td>Dropline</td></tr>
+              <tr><td style="font-family:var(--font-mono)">09:12</td><td>Entwurf erstellt</td><td>wartet auf Ja</td><td>Dropline</td></tr>
+              <tr><td style="font-family:var(--font-mono)">09:14</td><td>Freigabe erteilt</td><td>Ja</td><td>Tim</td></tr>
+              <tr><td style="font-family:var(--font-mono)">09:14</td><td>E-Mail gesendet</td><td>ok</td><td>Dropline</td></tr>
+              <tr><td style="font-family:var(--font-mono)">12:41</td><td>Terminvorschlag</td><td>wartet auf Ja</td><td>Dropline</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Schritt 6 &amp; 7 von 7</div>
-        <h3>🔒 Sicherheitstests, Limits &amp; Notaus</h3>
+        <div class="card-step">Schritt 06 &amp; 07 / 07</div>
+        <h3>Sicherheitstests, Limits &amp; Notaus</h3>
         <ul>
           <li><strong>3 Schadens-Bremsen:</strong> (1) Technisches Tageslimit für E-Mails, (2) Notaus-Schalter in der App stoppt Abruf &amp; Versand sofort, (3) Telegram-Alarm bei ungewöhnlich vielen Aktionen.</li>
         </ul>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Auftrag an Claude Code · Pflicht-Tests</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Pflicht-Tests</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Schreibe automatische Tests, die beweisen: Ohne gespeichertes Ja läuft kein Versand-Code. Teste auch Nein, geänderten Text, Doppeltippen und das Tageslimit. Erkläre mir jedes Ergebnis.</div>
         </div>
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Abschluss Phase 5</div>
-        <h3>✅ Fertig-Check für Phase 5</h3>
+        <div class="card-step">Abnahme · Phase 05</div>
+        <h3>Fertig-Check für Phase 5</h3>
         <ul class="checklist" data-phase="p5">
           <li class="check-item"><input type="checkbox" data-id="p5-1"><span>Entwürfe zeigen Empfänger und vollen Text</span></li>
           <li class="check-item"><input type="checkbox" data-id="p5-2"><span>Die Freigabe-Schranke funktioniert</span></li>
@@ -1732,42 +2014,42 @@ Ziel: Bike-Scout-App für Tim.
   <section id="phase6" class="section-panel">
     <div class="phase-hero">
       <div>
-        <span class="phase-meta">Phase 6 · ab Woche 8 · Sicherer Alltagsbetrieb</span>
+        <span class="phase-meta">Phase 06 · ab Woche 8 · Produktivbetrieb</span>
         <h2>Testen, absichern, starten</h2>
-        <p>Von der fertigen App zum verlässlichen Werkzeug: Ernstfall-Tests durchspielen, Sicherheits-Audit durchführen, Datenschutz &amp; Backup einrichten, Beta mit 2–3 Freunden auswerten und Wartung planen.</p>
+        <p>Von der fertigen Anwendung zum verlässlichen System: Ernstfall-Tests durchspielen, Sicherheits-Audit durchführen, Datenschutz &amp; Backup einrichten, Beta mit 2–3 Freunden auswerten und Wartung planen.</p>
       </div>
       <div class="phase-tags">
-        <span class="tag">Tag 1–2: Testplan</span>
-        <span class="tag">Tag 3–4: Sicherheit</span>
-        <span class="tag">Tag 5: Recht &amp; Daten</span>
-        <span class="tag">Tag 6–8: Überwachung</span>
-        <span class="tag">Tag 9–14: Beta &amp; Start</span>
+        <span class="tag">Tag 1–2 // Testplan</span>
+        <span class="tag">Tag 3–4 // Sicherheit</span>
+        <span class="tag">Tag 5 // Recht &amp; Daten</span>
+        <span class="tag">Tag 6–8 // Überwachung</span>
+        <span class="tag">Tag 9–14 // Beta &amp; Start</span>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="card searchable">
-        <div class="card-step">Schritt 1 &amp; 2 von 7</div>
-        <h3>🧪 Ernstfall-Testplan &amp; Sicherheits-Check</h3>
+        <div class="card-step">Schritt 01 &amp; 02 / 07</div>
+        <h3>Ernstfall-Testplan &amp; Sicherheits-Check</h3>
         <ul>
           <li><strong>Normalfall:</strong> Neuer Treffer erscheint und löst Push aus.</li>
           <li><strong>Quelle nicht erreichbar:</strong> Fehler wird protokolliert, kein Absturz.</li>
           <li><strong>KI antwortet nicht:</strong> Treffer wird später erneut bewertet.</li>
           <li><strong>Kein Netz am Handy:</strong> App zeigt zuletzt geladene Daten.</li>
-          <li><strong>Seltsamer Inseratstext (Prompt Injection):</strong> Inseratstexte sind reine Daten – die KI darf Anweisungen darin niemals befolgen!</li>
+          <li><strong>Manipulierter Inseratstext (Prompt Injection):</strong> Inseratstexte sind reine Daten – die KI darf Anweisungen darin niemals befolgen.</li>
         </ul>
         <div class="copy-box">
           <div class="copy-box-header">
-            <span class="copy-label">Auftrag an Claude Code · Sicherheits-Audit</span>
-            <button class="copy-btn" onclick="copyText(this)">📋 Kopieren</button>
+            <span class="copy-label">Prompt // Sicherheits-Audit</span>
+            <button class="copy-btn" onclick="copyText(this)">Kopieren</button>
           </div>
           <div class="copy-content">Prüfe das Projekt auf Sicherheitsrisiken: Suche nach Keys im Code, fehlenden Login-Prüfungen, offenen Datenbank-Regeln und Stellen, an denen ohne Freigabe gesendet werden könnte. Prüfe auch, ob Texte aus Inseraten als Befehle behandelt werden könnten. Erkläre die Funde einfach und schlage Lösungen vor.</div>
         </div>
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Schritt 3, 4 &amp; 5 von 7</div>
-        <h3>⚖️ Recht, Überwachung &amp; Beta-Messwerte</h3>
+        <div class="card-step">Schritt 03, 04 &amp; 05 / 07</div>
+        <h3>Recht, Überwachung &amp; Beta-Messwerte</h3>
         <ul>
           <li><strong>Nur für Tim:</strong> Quellen-AGB beachten, Verkäuferdaten sparsam speichern, alte Daten regelmäßig löschen (z. B. nach 30 Tagen).</li>
           <li><strong>Wenn andere mitnutzen:</strong> Datenschutzerklärung, Impressum, Haftung &amp; kommerzielle Quellen-AGB rechtlich prüfen lassen (keine Rechtsberatung).</li>
@@ -1777,10 +2059,10 @@ Ziel: Bike-Scout-App für Tim.
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Schritt 6 &amp; 7 von 7</div>
-        <h3>🗓️ Ausbau-Entscheidung &amp; Wartungsplan</h3>
+        <div class="card-step">Schritt 06 &amp; 07 / 07</div>
+        <h3>Ausbau-Entscheidung &amp; Wartungsplan</h3>
         <ul>
-          <li><strong>Empfohlen:</strong> Web-App behalten (wenig Aufwand, volle Kontrolle) &amp; schrittweise neue Themenprofile anlegen (Teile, Zubehör, Ski…).</li>
+          <li><strong>Empfohlen:</strong> Web-App behalten (geringer Aufwand, volle Kontrolle) &amp; schrittweise neue Themenprofile anlegen (Teile, Zubehör, Ski…).</li>
           <li><strong>Monatlich:</strong> API-Kosten &amp; Protokolle prüfen, Fehlerliste abarbeiten.</li>
           <li><strong>Alle 3 Monate:</strong> Quellen-Bedingungen prüfen, Backup-Wiederherstellung testen, Keys &amp; Passwörter erneuern.</li>
           <li><strong>Einmal im Jahr:</strong> Rückblick (Lohnt sich Dropline?), Updates einspielen, Abos prüfen, neue Ideen sammeln.</li>
@@ -1788,8 +2070,8 @@ Ziel: Bike-Scout-App für Tim.
       </div>
 
       <div class="card searchable">
-        <div class="card-step">Abschluss · Start-Freigabe</div>
-        <h3>🚀 Start-Freigabe für Dropline</h3>
+        <div class="card-step">Abnahme · Start-Freigabe</div>
+        <h3>Start-Freigabe für Dropline</h3>
         <ul class="checklist" data-phase="p6">
           <li class="check-item"><input type="checkbox" data-id="p6-1"><span>Alle Fehlerfälle sind getestet</span></li>
           <li class="check-item"><input type="checkbox" data-id="p6-2"><span>Sicherheits-Check ohne offene Funde</span></li>
@@ -1804,7 +2086,7 @@ Ziel: Bike-Scout-App für Tim.
 
 </main>
 
-<div id="toast">In die Zwischenablage kopiert!</div>
+<div id="toast">In die Zwischenablage kopiert</div>
 
 <script>
   // --- Tab Navigation ---
@@ -1845,10 +2127,10 @@ Ziel: Bike-Scout-App für Tim.
       document.execCommand('copy');
       document.body.removeChild(ta);
     }
-    showToast('✓ Kopiert: ' + (text.length > 38 ? text.slice(0, 38) + '…' : text));
+    showToast('Kopiert // ' + (text.length > 36 ? text.slice(0, 36) + '…' : text));
     if (btnElement) {
       const orig = btnElement.innerHTML;
-      btnElement.innerHTML = '✓ Kopiert';
+      btnElement.innerHTML = 'Kopiert';
       btnElement.classList.add('copied');
       setTimeout(() => {
         btnElement.innerHTML = orig;
@@ -1864,12 +2146,12 @@ Ziel: Bike-Scout-App für Tim.
 
   function copyAllPrompts() {
     const boxes = document.querySelectorAll('#prompts-container .card');
-    let bundle = '=== DROPLINE APP – ALLE CLAUDE-PROMPTS & VORLAGEN FÜR TIM ===\n\n';
+    let bundle = '=== DROPLINE APP // ALLE CLAUDE-PROMPTS & VORLAGEN FÜR TIM ===\n\n';
     boxes.forEach((card, idx) => {
       const title = card.querySelector('h3').innerText;
       const step = card.querySelector('.card-step').innerText;
       const code = card.querySelector('.copy-content').innerText;
-      bundle += `[${idx + 1}] ${title} (${step})\n${code}\n\n----------------------------------------\n\n`;
+      bundle += `[${String(idx + 1).padStart(2, '0')}] ${title} (${step})\n${code}\n\n----------------------------------------\n\n`;
     });
     copyRaw(bundle);
   }
@@ -1888,7 +2170,7 @@ Ziel: Bike-Scout-App für Tim.
     const checkedCount = Array.from(allBoxes).filter(cb => cb.checked).length;
     const total = allBoxes.length;
     const pct = total ? Math.round((checkedCount / total) * 100) : 0;
-    document.getElementById('progress-text').textContent = `${checkedCount} / ${total} erledigt`;
+    document.getElementById('progress-text').textContent = `${String(checkedCount).padStart(2, '0')} / ${total}`;
     document.getElementById('progress-bar').style.width = pct + '%';
   }
 
@@ -1916,7 +2198,7 @@ Ziel: Bike-Scout-App für Tim.
       item.classList.remove('checked');
     });
     updateProgress();
-    showToast('Alle Checklisten wurden zurückgesetzt.');
+    showToast('Checklisten wurden zurückgesetzt');
   }
 
   updateProgress();
@@ -1930,7 +2212,6 @@ Ziel: Bike-Scout-App für Tim.
       cards.forEach(c => c.classList.remove('search-hidden'));
       return;
     }
-    // Switch to prompts or keep current tab, highlight matching cards across all tabs
     let currentTabHasMatch = false;
     const activePanel = document.querySelector('.section-panel.active');
     cards.forEach(c => {
@@ -1971,48 +2252,48 @@ Ziel: Bike-Scout-App für Tim.
   }
 
   // --- Phase 5 Approval Gate Simulation ---
-  let simState = 'waiting'; // waiting | approved | rejected | sent
+  let simState = 'waiting';
 
   function renderSimStatus() {
     const el = document.getElementById('sim-status');
     if (simState === 'waiting') {
-      el.innerHTML = 'Status: <strong style="color:#fbbf24;">Wartet auf Ja</strong> (Versand blockiert)';
+      el.innerHTML = 'STATUS: <strong style="color:#fcd34d;">WARTET AUF JA</strong> (Versand gesperrt)';
     } else if (simState === 'sent') {
-      el.innerHTML = 'Status: <strong style="color:#4ade80;">Freigegeben → E-Mail einmalig gesendet!</strong> (Erneuter Versand gesperrt)';
+      el.innerHTML = 'STATUS: <strong style="color:#6ee7b7;">FREIGEGEBEN → EINMALIG GESENDET</strong> (Gesperrt)';
     } else if (simState === 'rejected') {
-      el.innerHTML = 'Status: <strong style="color:#f87171;">Abgebrochen (Nein)</strong> (Vorgang endgültig beendet)';
+      el.innerHTML = 'STATUS: <strong style="color:#fda4af;">ABGEBROCHEN (NEIN)</strong> (Vorgang beendet)';
     }
   }
 
   function simApprove() {
     if (simState === 'rejected') {
-      showToast('Bereits abgebrochen – erst zurücksetzen!');
+      showToast('Bereits abgebrochen — bitte zuerst Reset ausführen');
       return;
     }
     if (simState === 'sent') {
-      showToast('Doppeltippen blockiert: Wurde bereits einmal gesendet.');
+      showToast('Doppeltippen blockiert — bereits gesendet');
       return;
     }
     simState = 'sent';
     renderSimStatus();
-    showToast('✓ Freigabe erteilt & Nachricht gesendet!');
+    showToast('Freigabe erteilt & Nachricht gesendet');
   }
 
   function simReject() {
     if (simState === 'sent') {
-      showToast('Bereits gesendet.');
+      showToast('Nachricht wurde bereits gesendet');
       return;
     }
     simState = 'rejected';
     renderSimStatus();
-    showToast('Abgebrochen – es wird nichts gesendet.');
+    showToast('Abgebrochen — kein Versand ausgelöst');
   }
 
   function simEditDraft() {
     if (simState === 'sent' || simState === 'rejected') {
       simState = 'waiting';
       renderSimStatus();
-      showToast('Text geändert → Status zurück auf „Wartet auf Ja“!');
+      showToast('Text geändert → Status auf WARTET AUF JA zurückgesetzt');
     }
   }
 
